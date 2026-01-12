@@ -1,0 +1,102 @@
+import { VerticalTimeline, VerticalTimelineElement } from "react-vertical-timeline-component";
+import { motion } from "framer-motion";
+import 'react-vertical-timeline-component/style.min.css';
+import { styles } from "../Styles";
+// import { experiences } from "../constants"
+import { SectionWrapper } from "../hoc";
+import { textVariant } from "../Utils/motion";
+import '../index.css';
+import {
+  joharLogo,
+  techaventus,
+    daraz,
+  } from "../assets";
+
+
+const ExpereinceCard = ({experience}) => (
+    <VerticalTimelineElement
+        contentStyle={{background : '#0b132b', color: '#d68c45'}}
+        contentArrowStyle={{ borderRight : '7px solid #F60100'}}
+        date={experience.date}
+        iconStyle={{background: experience.iconBg}}
+        icon={
+            <div className="flex justify-center items-center w-full h-full ">
+                <img src={experience.icon} alt={experience.company_name} className="w-[60%] h-[60%] object-contain" />
+            </div>
+        }
+    >
+    <div className="">
+        <h3 className="text-[#d68c45] text-[24px] font-bold">{experience.title}</h3>
+        <p className="text-secondary text-[16px] font-semibold" style={{margin: 0}}>{experience.company_name}</p>
+    </div>
+    <ul className="mt-5 list-disc ml-5 space-y-2">
+        {experience.points.map((point,i) => (
+            <li
+                key={`experience-points-${i}`}
+                className="text-white text-[14px] pl-1 tracking-wider"
+            >
+                {point}
+            </li>
+        ))}
+    </ul>
+    </VerticalTimelineElement>
+)
+
+const Expereince = () => {
+
+    const experiences = [
+      {
+          title: "Web Developer",
+          company_name: "Tech Aventus",
+          icon: techaventus,
+          iconBg: "#fff",
+          date: "Jun 2024 - 2025 Present",
+          points: [
+            "Develop and maintain dynamic, responsive websites using React JS, HTML, CSS, Tailwind CSS, JavaScript, WordPress, Webflow, Squarespace, and GoHighLevel, ensuring optimized performance and user experience.",
+            "Design and implement automation workflows using platforms like GoHighLevel, Pabbly, Make (Integromat), and Zapier to streamline business operations and enhance productivity.",
+            "Collaborate with cross-functional teams to integrate CRM systems, APIs, and custom automation solutions tailored to client needs.",
+          ],
+        },
+        {
+          title: "React JS Developer",
+          company_name: "Johar Software House",
+          icon: joharLogo,
+          iconBg: "#E6DEDD",
+          date: "July 2021 - Feb 2024",
+          points: [
+            "Started as an Intern and advanced to a React.js Developer, gaining hands-on experience in building scalable, high-performance web applications.",
+            "Developed interactive user interfaces using React.js, JavaScript, HTML, and CSS, ensuring clean, maintainable code and optimized front-end performance.",
+            "Collaborated with designers and backend developers to deliver seamless UI/UX experiences and meet project deadlines efficiently.",
+          ],
+        },
+        {
+          title: "Inventory Associate",
+          company_name: "Daraz",
+          icon: daraz,
+          iconBg: "#fff",
+          date: "Feb 2019 - July 2021",
+          points: [
+            "Managed product inventory and data records using Excel, Word, ensuring accurate stock tracking and timely updates.",
+          ],
+        },
+      ];
+  return (
+    <>
+        <motion.div variants={textVariant()}>
+        <p className={styles.sectionSubText}>What i have done so far</p>
+        <h2 className={styles.sectionHeadText}>Work Experience.</h2>
+        </motion.div>
+        <div className="mt-20 flex flex-col">
+            <VerticalTimeline>
+                {experiences.map((experi,i) => {
+                    return(
+                        <ExpereinceCard key={i} experience={experi} />
+                    )
+                })}
+            </VerticalTimeline>
+        </div>
+    </>
+  )
+}
+
+export default SectionWrapper (Expereince, "work")
