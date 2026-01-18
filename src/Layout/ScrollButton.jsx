@@ -55,11 +55,10 @@ export const ScrollButton = () => {
       {/* Scroll to Top Button */}
       {isVisible && (
         <button
+          className=" xs:bottom-20 lg:bottom-10 xs:right-4 lg:right-8"
           onClick={scrollToTop}
           style={{
             position: "fixed",
-            bottom: "30px",
-            right: "30px",
             background: "#D68C45",
             color: "white",
             border: "none",

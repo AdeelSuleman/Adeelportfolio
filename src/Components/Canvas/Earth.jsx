@@ -1,24 +1,43 @@
-import React, { Suspense } from "react";
+import { Suspense, useEffect, useState, memo } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
-
+import { OrbitControls, useGLTF } from "@react-three/drei";
 import CanvasLoader from "../Loader";
 
-const Earth = () => {
+const Earth = memo(() => {
   const earth = useGLTF("./planet/scene.gltf");
-
   return (
-    <primitive object={earth.scene} scale={2.5} position-y={0} rotation-y={0} />
+    <primitive
+      object={earth.scene}
+      scale={2.5}
+      position-y={0}
+      rotation-y={0}
+    />
   );
-};
+});
 
 const EarthCanvas = () => {
+  const [canRender, setCanRender] = useState(false);
+
+  // ✅ Delay canvas until browser idle (BIG win)
+  useEffect(() => {
+    const id = window.requestIdleCallback
+      ? requestIdleCallback(() => setCanRender(true))
+      : setTimeout(() => setCanRender(true), 800);
+
+    return () =>
+      window.cancelIdleCallback
+        ? cancelIdleCallback(id)
+        : clearTimeout(id);
+  }, []);
+
+  if (!canRender) return null; // ❌ No UI change
+
   return (
     <Canvas
+      frameloop="demand"
       shadows
-      frameloop='demand'
-      dpr={[1, 2]}
-      gl={{ preserveDrawingBuffer: true }}
+      dpr={[1, 1.5]}             // ✅ mobile friendly
+      gl={{ preserveDrawingBuffer: true, powerPreference: "high-performance" }}
       camera={{
         fov: 50,
         near: 0.1,
@@ -34,11 +53,9 @@ const EarthCanvas = () => {
           minPolarAngle={Math.PI / 2}
         />
         <Earth />
-
-        <Preload all />
       </Suspense>
     </Canvas>
   );
 };
 
-export default EarthCanvas;
+export default memo(EarthCanvas);

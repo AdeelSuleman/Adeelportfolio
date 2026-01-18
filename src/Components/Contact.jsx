@@ -1,27 +1,19 @@
-import { useState, useRef } from "react";
+import { useState, useRef, memo } from "react";
 import { motion } from "framer-motion";
-// import { EmailJSResponseStatus } from "@emailjs/browser"
 import emailjs from "@emailjs/browser";
 import { styles } from "../Styles";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../Utils/motion";
 import EarthCanvas from "./Canvas/Earth";
-import { Result } from "postcss";
 
 const Contact = () => {
-  const formRef = useRef();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
+  const formRef = useRef(null);
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-
-    setForm({ ...form, [name]: value });
+    setForm((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = (e) => {
@@ -44,27 +36,22 @@ const Contact = () => {
       .then(
         () => {
           setLoading(false);
-          alert("thank you. I will get back soon to you as soon as possible.");
-
-          setForm({
-            name: "",
-            email: "",
-            message: "",
-          });
+          alert("Thank you. I will get back to you soon.");
+          setForm({ name: "", email: "", message: "" });
         },
-        (error) => {
+        () => {
           setLoading(false);
-
-          console.log(error);
-          alert("something went wrong.");
+          alert("Something went wrong.");
         }
       );
   };
 
   return (
-    <div className="xl:mt-12 xl:flex-row flex-col-reverse flex gap-5 overflow-hidden">
+    <section id="contact" className="xl:mt-12 xl:flex-row flex-col-reverse flex gap-5 overflow-hidden">
+      {/* Form */}
       <motion.div
         variants={slideIn("left", "tween", 0.2, 1)}
+        viewport={{ once: true }}      // ✅ animate once
         className="flex-[0.90] bg-[#0b132b] p-8 rounded-2xl"
       >
         <p className={styles.sectionSubText}>Get in touch</p>
@@ -74,6 +61,7 @@ const Contact = () => {
           ref={formRef}
           onSubmit={handleSubmit}
           className="mt-12 flex flex-col gap-8"
+          aria-label="Contact form"
         >
           <label className="flex flex-col">
             <span className="text-white font-medium mb-4 text-lg">
@@ -85,8 +73,9 @@ const Contact = () => {
               value={form.name}
               onChange={handleChange}
               placeholder="What's Your Name"
-              className="bg-[#091533] py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
               required
+              aria-required="true"
+              className="bg-[#091533] py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none font-medium"
             />
           </label>
 
@@ -100,40 +89,46 @@ const Contact = () => {
               value={form.email}
               onChange={handleChange}
               placeholder="What's Your Email"
-              className="bg-[#091533] py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
               required
+              aria-required="true"
+              className="bg-[#091533] py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none font-medium"
             />
           </label>
 
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-4 text-lg">Message</span>
+            <span className="text-white font-medium mb-4 text-lg">
+              Message
+            </span>
             <textarea
               rows="7"
               name="message"
               value={form.message}
               onChange={handleChange}
               placeholder="What do you want to say"
-              className="bg-[#091533] py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
+              className="bg-[#091533] py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none font-medium"
             />
           </label>
 
           <button
             type="submit"
-            className="bg-[#091533] hover:bg-[#d68c45] hover:text-[#0b132b] py-3 px-8 outline-none w-fit text-white font-bold shadow-md shadow-primary rounded-xl"
+            aria-busy={loading}
+            className="bg-[#091533] hover:bg-[#d68c45] hover:text-[#0b132b] py-3 px-8 outline-none w-fit text-white font-bold shadow-md rounded-xl"
           >
             {loading ? "Sending..." : "Send"}
           </button>
         </form>
       </motion.div>
 
+      {/* Earth */}
       <motion.div
         variants={slideIn("right", "tween", 0.2, 1)}
+        viewport={{ once: true }}
         className="xl:flex-1 xl:h-auto md:h-[550px] h-[350px]"
       >
         <EarthCanvas />
       </motion.div>
-    </div>
+    </section>
   );
 };
 
-export default SectionWrapper(Contact, "contact");
+export default SectionWrapper(memo(Contact), "contact");

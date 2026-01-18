@@ -1,66 +1,18 @@
-// import React from 'react'
+import { memo } from "react";
 import { styles } from "../Styles";
-import { FaLinkedinIn } from "react-icons/fa";
-import { FaUpwork } from "react-icons/fa6";
-import { FaGithub } from "react-icons/fa";
-import { SiIndeed } from "react-icons/si";
-import { FaInstagram } from "react-icons/fa";
-import { FaFacebookF } from "react-icons/fa";
-import { FaWhatsapp } from "react-icons/fa";
+import { MdEmail } from "react-icons/md";
+import { FaPhone } from "react-icons/fa6";
 import Logo from "../assets/as-logo.png";
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
+import { navLinks, SocialMediaLinks } from "../Data/data";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
-  let logoRef = useRef();
-  let logoText = useRef();
-
-  useGSAP(() => {
-    let Tl = gsap.timeline();
-
-    gsap.from(logoRef.current, {
-      x: -300,
-      opacity: 0,
-      duration: 0.8,
-      delay: 0.3,
-      stagger: 0.2,
-    });
-
-    gsap.from(logoText.current, {
-      y: -50,
-      opacity: 0,
-      duration: 0.8,
-      delay: 0.3,
-    });
-  }, []);
-
   return (
     <>
-      <footer className={`${styles.paddingX} bg-[#0b132b] py-5 `}>
-        {/* <div className='w-full flex  justify-center items-center gap-5 max-w-7xl mx-auto p-1'>
-                <a href='https://www.linkedin.com/in/adeel-suleman-948657276/' className='text-xl text-white border border-gray-400 bg-[#0073B1] xl:hover:text-white xl:hover:border-transparent xl:hover:shadow-md xl:hover:bg-[#0073B1] p-1 rounded-lg'>
-                  <FaLinkedinIn />
-                </a>
-                <a href='https://www.upwork.com/freelancers/~01a97507db814be382?mp_source=share' className='text-xl text-white border border-gray-400 bg-[#00A600] xl:hover:text-white xl:hover:border-transparent xl:hover:shadow-md xl:hover:bg-[#00A600] p-1 rounded-lg'>
-                  <FaUpwork />
-                </a>
-                <a href='https://github.com/AdeelSuleman' className='text-xl text-[#000000] border border-gray-400 bg-white xl:hover:text-[#000000] xl:hover:border-transparent xl:hover:shadow-md xl:hover:bg-white p-1 rounded-lg'>
-                  <FaGithub />
-                </a>
-                <a href='https://profile.indeed.com/?adeel-suleman' className='text-xl text-[#001E5D] border border-gray-400 bg-white xl:hover:text-[#001E5D] xl:hover:border-transparent xl:hover:shadow-md xl:hover:bg-white p-1 rounded-lg'>
-                  <SiIndeed />
-                </a>
-                <a href='https://www.instagram.com/adeelsuleman4/?igsh=c2JpYXNvZGlsazRv#' className='text-xl text-white border border-gray-400 bg-gradient-to-br  xl:hover:bg-gradient-to-br from-yellow-400 via-pink-500 to-purple-600 xl:hover:text-white xl:hover:border-transparent xl:hover:shadow-md xl:hover:bg- p-1 rounded-lg'>
-                  <FaInstagram />
-                </a>
-                <a href='https://www.facebook.com/share/15o94uVFhy/' className='text-xl text-white border border-gray-400 bg-[#316FF6] xl:hover:text-white xl:hover:border-transparent xl:hover:shadow-md xl:hover:bg-[#316FF6] p-1 rounded-lg'>
-                  <FaFacebookF />
-                </a>
-            </div> */}
-        <section className=" grid xs:grid-cols-1 xl:grid-cols-4 gap-5">
+      <footer className={`${styles.paddingX} bg-gray-950 py-5`}>
+        <section className="grid xs:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xs:gap-8 md:gap-10">
           {/* Box 1 */}
-          <div className="border p-1">
+          <div className="">
             <div
               className="flex items-center gap-2"
               onClick={() => {
@@ -69,35 +21,166 @@ const Footer = () => {
               }}
             >
               <img
-                // ref={logoRef}
                 src={Logo}
                 alt="logo"
                 className="w-[50px] h-[50px] object-contain bg-[#d68c45] rounded-full p-0"
               />
               <p
-                ref={logoText}
                 className={`${
                   scroll ? "text-[#d68c45]" : "text-white"
-                } text-[18px] font-bold cursor-pointer flex`}
+                } text-[22px] font-bold cursor-pointer flex`}
               >
                 Adeel &nbsp;
                 <span className="">Suleman</span>
               </p>
             </div>
+
+            <p className="mt-5 text-[13px] leading-[24px] text-white xs:text-left xl:text-justify">
+              Adeel Suleman Front-End Developer specializing in React.js,
+              Tailwind CSS, and Go High Level. I create responsive, user-focused
+              web interfaces and build smart automation workflows that help
+              businesses grow efficiently.
+            </p>
           </div>
 
           {/* Box 2 */}
-          <div className="border p-1"></div>
+          <div className="">
+            <h1 className="font-semibold text-[22px] text-center text-[#d68c45]">
+              Navigation
+            </h1>
+
+            <ul className="mt-5 flex flex-col gap-2">
+              {navLinks.map((link) => (
+                <li className="list-none mt-2 text-center" key={link.id}>
+                  <Link
+                    to={link.url}
+                    className="text-[13px] text-white text-center flex justify-center items-center gap-2 hover:scale-105 hover:font-semibold hover:text-[#d68c45] cursor-pointer transition-all duration-300"
+                  >
+                    <div className="">
+                      <link.icon className="text-[18px] text-[#d68c45]" />
+                    </div>
+
+                    <h1 className="">{link.title}</h1>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* Box 3 */}
-          <div className="border p-1"></div>
+          <div className="">
+            <h1 className="font-semibold text-[22px] xs:text-center md:text-left text-[#d68c45]">
+              Contact
+            </h1>
+
+            <ul className="mt-5 flex flex-col gap-2">
+              <Link to="mailto:adeelsuleman29@gmail.com">
+                <li className="list-none mt-2 flex items-center xs:justify-center md:justify-start gap-2 group cursor-pointer">
+                  <MdEmail className="text-[16px] group-hover:text-[#d68c45]" />
+                  <p className="text-[13px] group-hover:text-[#d68c45]">
+                    adeelsuleman29@gmail.com
+                  </p>
+                </li>
+              </Link>
+
+              <Link to="tel:+923132445695">
+                <li className="list-none mt-2 flex items-center xs:justify-center md:justify-start gap-2 group cursor-pointer">
+                  <FaPhone className="text-[16px] group-hover:text-[#d68c45] transition-all transition-color duration-300" />
+                  <p className="text-[13px] group-hover:text-[#d68c45] transition-all transition-color duration-300">
+                    +92 313 2445 695
+                  </p>
+                </li>
+              </Link>
+            </ul>
+          </div>
 
           {/* Box 4 */}
-          <div className="border p-1"></div>
+          <div className="">
+            <h1 className="font-semibold text-[22px] text-center text-[#d68c45] lg:text-left">
+              Social Media
+            </h1>
+
+            <ul className="mt-5 grid items-center xs:grid-cols-6 xs:justify-center md:grid-cols-6 lg:grid-cols-2 gap-2">
+              {/* Social Media Links */}
+              {SocialMediaLinks.map((socialmedia, i) => (
+                <Link to={socialmedia.url} key={i}>
+                  <li
+                    className="group flex justify-center lg:justify-start items-center gap-2 relative overflow-hidden cursor-pointer"
+                    style={{
+                      /* hover color via CSS variable */
+                      "--hover-color": socialmedia.iconColor,
+                    }}
+                  >
+                    {/* Icon */}
+                    <span
+                      className="
+                          text-color
+                          lg:text-colortext
+                          xs:text-[22px] xs:p-1 xs:bg-gray-200 xs:rounded-lg md:text-[16px] md:p-0 md:bg-transparent md:rounded-none
+                          transition-all duration-500
+                          
+                          /* Mobile: always visible */
+                          inline-block
+                          
+                          /* Large screen: slide in on hover */
+                          lg:transform lg:-translate-x-6 lg:opacity-0
+                          lg:group-hover:translate-x-0
+                          lg:group-hover:opacity-100
+                          /* lg:group-hover:text-button */
+                          lg:group-hover:scale-110
+                        "
+                      style={{
+                        /* hover color via CSS variable */
+                        "--my-color": socialmedia.iconColor,
+                      }}
+                    >
+                      <socialmedia.icon />
+                    </span>
+
+                    {/* Text */}
+                    <h3
+                      className="
+                        text-colortext text-[13px]
+                        transition-all duration-500
+                        
+                        /* Mobile: hide text */
+                        hidden
+                        
+                        /* Large screen: show text */
+                        lg:block
+                        lg:group-hover:translate-x-1
+                        /* lg:group-hover:text-button */
+                        lg:group-hover:scale-110
+                        lg:group-hover:font-semibold
+                      "
+                    >
+                      {socialmedia.title}
+                    </h3>
+                    {/* Inline hover style */}
+                    <style jsx>{`
+                      .group:hover {
+                        color: var(--hover-color);
+                      }
+                      .text-color {
+                        color: var(--my-color);
+                      }
+                    `}</style>
+                  </li>
+                </Link>
+              ))}
+            </ul>
+          </div>
         </section>
+
+        <div className="w-full flex justify-center items-center gap-5 mx-auto border-0 border-t border-secondary pt-5 xs:mb-16 lg:mb-0 xs:mt-8">
+          <p className="text-center text-gray-200 text-[12px]">
+            Copyright © {new Date().getFullYear()} 
+            <Link to="https://github.com/AdeelSuleman"> Adeel Suleman</Link>. All rights reserved.
+          </p>
+        </div>
       </footer>
     </>
   );
 };
 
-export default Footer;
+export default memo(Footer);

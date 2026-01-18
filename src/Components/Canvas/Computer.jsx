@@ -1,70 +1,73 @@
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useState, memo } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
+import { OrbitControls, useGLTF, Preload } from "@react-three/drei";
 import CanvasLoader from "../Loader";
 
-const Computer = ({ isMobile }) => {
+// ✅ Preload GLTF (BIG WIN)
+useGLTF.preload("./desktop_pc/scene.gltf");
+
+const Computer = memo(({ isMobile }) => {
   const computer = useGLTF("./desktop_pc/scene.gltf");
+
   return (
     <mesh>
-      <hemisphereLight intensity={2} groundColor="black" />
+      <hemisphereLight intensity={1.5} groundColor="black" />
+      <pointLight intensity={0.8} />
 
-      <pointLight intensity={1} />
       <spotLight
         position={[-20, 50, 10]}
         angle={0.12}
         penumbra={1}
         intensity={1}
-        castShadow
-        shadow-mapSize={1024}
+        castShadow={false} // ✅ shadows off = faster
       />
+
       <primitive
         object={computer.scene}
-        scale={isMobile ? 0.7 : 0.75}
-        position={isMobile ? [0, -3.35, -2.2] : [0, -3.65, -1.5]}
+        scale={isMobile ? 0.65 : 0.75}
+        position={isMobile ? [0, -3.2, -2.2] : [0, -3.65, -1.5]}
         rotation={[-0.01, -0.2, -0.1]}
       />
     </mesh>
   );
-};
+});
 
 export const ComputerCanvas = () => {
   const [isMobile, setIsMobile] = useState(false);
 
+  // ✅ Detect mobile
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 500px)");
-
     setIsMobile(mediaQuery.matches);
 
-    const handleMediaQueryChange = (event) => {
-      setIsMobile(event.matches);
-    };
+    const handleChange = (e) => setIsMobile(e.matches);
+    mediaQuery.addEventListener("change", handleChange);
 
-    mediaQuery.addEventListener("change", handleMediaQueryChange);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleMediaQueryChange);
-    };
+    return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
   return (
     <Canvas
-      frameloop="demand"
-      shadows
+      frameloop="always"              // ✅ instant render
+      dpr={isMobile ? 1 : 1.5}        // ✅ mobile lighter
       camera={{ position: [20, 3, 5], fov: 25 }}
-      gl={{ preserveDrawingBuffer: true }}
+      gl={{
+        preserveDrawingBuffer: false,
+        powerPreference: "high-performance",
+        antialias: true,
+      }}
     >
       <Suspense fallback={<CanvasLoader />}>
         <OrbitControls
-          enableZoom={true}
+          enableZoom={false}
           maxPolarAngle={Math.PI / 2}
           minPolarAngle={Math.PI / 2}
         />
         <Computer isMobile={isMobile} />
+        <Preload all />
       </Suspense>
-      <Preload all />
     </Canvas>
   );
 };
 
-export default Computer;
+export default memo(ComputerCanvas);

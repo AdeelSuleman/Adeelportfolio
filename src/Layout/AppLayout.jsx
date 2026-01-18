@@ -1,19 +1,22 @@
-import React from 'react'
-import { useLocation } from 'react-router-dom'
-import Home from '../Pages/Home';
-import { ScrollToTop } from './ScrollToTop';
-import { ScrollButton } from './ScrollButton';
+import React, { memo } from "react";
+import { useLocation } from "react-router-dom";
+import Home from "../Pages/Home";
+import { ScrollToTop } from "./ScrollToTop";
+import { ScrollButton } from "./ScrollButton";
 
 const AppLayout = () => {
+  const { pathname } = useLocation();
 
-    const location = useLocation();
   return (
     <section>
-        <ScrollToTop/>
-        {location.pathname === '/' && <Home/>}
-        <ScrollButton/>
-    </section>
-  )
-}
+      <ScrollToTop />
 
-export default AppLayout
+      {/* ✅ UI same, no conditional delay */}
+      {pathname === "/" && <Home />}
+
+      <ScrollButton />
+    </section>
+  );
+};
+
+export default memo(AppLayout);
