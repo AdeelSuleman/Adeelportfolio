@@ -22,16 +22,16 @@ import { useEffect, useState } from "react";
 // } from "../assets";
 
 const Tech = () => {
-  const [TechList, setTechList] = useState([]);
+  // const [TechList, setTechList] = useState([]);
 
-  useEffect(() => {
-    const savedTech = localStorage.getItem("technologies");
-    if (savedTech) {
-      setTechList(JSON.parse(savedTech));
-    } else {
-      localStorage.setItem("technologies", JSON.stringify(technologies));
-    }
-  }, []);
+  // useEffect(() => {
+  //   const savedTech = localStorage.getItem("technologies");
+  //   if (savedTech) {
+  //     setTechList(JSON.parse(savedTech));
+  //   } else {
+  //     localStorage.setItem("technologies", JSON.stringify(technologies));
+  //   }
+  // }, []);
 
   // const technologies = [
   //   // {

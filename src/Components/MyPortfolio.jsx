@@ -60,7 +60,7 @@ const MyPortfolio = () => {
 
         <Button
           text="Explore Our Projects"
-          link="/portfolio"
+          link="/projects"
           aria-label="Explore Adeel Suleman portfolio projects"
         />
       </div>

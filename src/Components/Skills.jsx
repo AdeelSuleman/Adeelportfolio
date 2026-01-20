@@ -84,7 +84,7 @@ const SkillCard = memo(({ skill, index }) => {
   };
 
   return (
-    <div className="flex flex-col items-center">
+    <section className="flex flex-col items-center">
       <motion.div
         ref={ref}
         onMouseMove={handleMouseMove}
@@ -119,7 +119,7 @@ const SkillCard = memo(({ skill, index }) => {
           />
         </div>
       </motion.div>
-    </div>
+    </section>
   );
 });
 

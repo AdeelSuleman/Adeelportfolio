@@ -15,8 +15,7 @@ const StarsCanvas = lazy(() => import("../Components/Canvas/Stars"));
 
 const Home = () => {
   return (
-    <section className="overflow-x-hidden">
-      <Navbar />
+    <main className="overflow-x-hidden">
 
       <div className="relative z-0 bg-[#0B0D19]">
         {/* 🔥 HERO (LCP priority) */}
@@ -37,11 +36,9 @@ const Home = () => {
             <StarsCanvas />
           </div>
 
-          <Footer />
-          <MobileNav />
         </Suspense>
       </div>
-    </section>
+    </main>
   );
 };
 

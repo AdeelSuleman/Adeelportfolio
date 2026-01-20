@@ -7,7 +7,6 @@ import { fadeIn, textVariant } from "../Utils/motion";
 import "../index.css";
 import { useEffect, useState } from "react";
 import {
-    eye,
     carrent,
     jobit,
     tripguide,
@@ -19,7 +18,6 @@ import {
     lady,
     etimad,
     lyfe,
-    github,
     e2winc,
     quantum,
     melanie,
@@ -94,7 +92,7 @@ const Work = () => {
         },
       ],
       image: etimad,
-      icon: eye,
+      icon: leadcare,
       source_code_link: "https://etimadonline.com.pk/"
     },
     {
@@ -112,7 +110,7 @@ const Work = () => {
         },
       ],
       image: lyfe,
-      icon: eye,
+      // icon: eye,
       source_code_link: "https://www.lyfe.com.pk/"
     },
     {
@@ -138,7 +136,7 @@ const Work = () => {
         },
       ],
       image: lady,
-      icon: eye,
+      // icon: eye,
       source_code_link: "https://ladylawshield.com/"
     },
     {
@@ -164,7 +162,7 @@ const Work = () => {
         },
       ],
       image: e2winc,
-      icon: eye,
+      // icon: eye,
       source_code_link: "https://e2winc.com/"
     },
     {
@@ -190,7 +188,7 @@ const Work = () => {
         },
       ],
       image: quantum,
-      icon: eye,
+      // icon: eye,
       source_code_link: "https://apply.quantumleapai.net/"
     },
     {
@@ -216,7 +214,7 @@ const Work = () => {
         },
       ],
       image: melanie,
-      icon: eye,
+      // icon: eye,
       source_code_link: "https://melanietruppwellness.com/"
     },
     {
@@ -242,7 +240,7 @@ const Work = () => {
         },
       ],
       image: leadcare,
-      icon: eye,
+      // icon: eye,
       source_code_link: "https://www.leadcare.ai/opt-in-page"
     },
     {
@@ -260,7 +258,7 @@ const Work = () => {
         },
       ],
       image: doctorConsultation,
-      icon: github,
+      // icon: github,
       source_code_link: ""
     },
     {
@@ -290,7 +288,7 @@ const Work = () => {
         },
       ],
       image: eventSolution,
-      icon: github,
+      // icon: github,
       source_code_link: ""
     },
     {
@@ -312,7 +310,7 @@ const Work = () => {
         },
       ],
       image: hotel,
-      icon: github,
+      // icon: github,
       source_code_link: ""
     },
     {
@@ -334,7 +332,7 @@ const Work = () => {
         },
       ],
       image: mobileWholesalE_Com,
-      icon: github,
+      // icon: github,
       source_code_link: "https://github.com/AdeelSuleman/ecommerce-task-react"
     },
     {
@@ -356,24 +354,24 @@ const Work = () => {
         },
       ],
       image: naheedClone,
-      icon: github,
+      // icon: github,
       source_code_link: ""
     }
   ];
 
   return (
-    <section className=''>
+    <section id="project" className=''>
       <div 
       // variants={textVariant()}
       >
-        <p className={styles.sectionSubText}>My Work</p>
-        <h2 className={styles.sectionHeadText}>Projects.</h2>
+        <p className={`${styles.sectionSubText} text-center`}>My Work</p>
+        <h2 className={`${styles.sectionHeadText} text-center`}>Projects.</h2>
       </div>
 
       <div className="w-full flex">
         <p
           // variants={fadeIn("", "", 0.1, 1)}
-          className="mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]"
+          className="mt-3 text-secondary text-[17px] max-w-3xl mx-auto leading-[30px] text-center"
         >
           Following projects showcase my skills and experience through real-world examples of my
           work. Each Project is briefly described with links to code repositories and live demos

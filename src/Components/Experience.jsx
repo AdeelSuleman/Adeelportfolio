@@ -6,7 +6,9 @@ import { styles } from "../Styles";
 import { SectionWrapper } from "../hoc";
 import { textVariant } from "../Utils/motion";
 import "../index.css";
-import { joharLogo, techaventus, daraz } from "../assets";
+import Johar from "../assets/company/Johar.webp";
+import techaventus from "../assets/company/techaventusLogo.webp";
+import daraz from "../assets/company/Daraz.webp";
 
 // ✅ Memoized Card
 const ExperienceCard = memo(({ experience }) => (
@@ -72,7 +74,7 @@ const Experience = () => {
     {
       title: "React JS Developer",
       company_name: "Johar Software House",
-      icon: joharLogo,
+      icon: Johar,
       iconBg: "#E6DEDD",
       iconBorder: "#df2b2f",
       date: "July 2021 - Feb 2024",
@@ -96,7 +98,7 @@ const Experience = () => {
   ];
 
   return (
-    <>
+    <section>
       {/* Heading */}
       <motion.div
         variants={textVariant()}
@@ -114,7 +116,7 @@ const Experience = () => {
           ))}
         </VerticalTimeline>
       </div>
-    </>
+    </section>
   );
 };
 

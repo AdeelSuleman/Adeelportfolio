@@ -1,17 +1,3 @@
-import logo from "./logo.svg";
-import backend from "./backend.png";
-import creator from "./creator.png";
-import mobile from "./mobile.png";
-import web from "./web.png";
-import github from "./github.png";
-import menu from "./menu.svg";
-import close from "./close.svg";
-
-
-import joharLogo from "./company/joharLogo.webp";
-import techaventus from "./company/techaventusLogo.webp";
-import daraz from "./company/Daraz.webp"
-
 import carrent from "./carrent.png";
 import jobit from "./jobit.png";
 import tripguide from "./tripguide.png";
@@ -30,17 +16,14 @@ import quantum from "./projects/Quantum.png";
 import e2winc from "./projects/E2Winc.png";
 
 export {
-  logo,
-  backend,
-  creator,
-  mobile,
-  web,
-  github,
-  menu,
-  close,
-  joharLogo,
-  techaventus,
-  daraz,
+//   logo,
+//   backend,
+//   creator,
+//   mobile,
+//   web,
+//   github,
+//   menu,
+//   close,
   carrent,
   jobit,
   tripguide,

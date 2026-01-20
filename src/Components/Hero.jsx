@@ -82,7 +82,7 @@ const Hero = () => {
             interfaces and web applications
           </motion.p>
 
-          <Button text="Explore Our Projects" link="/portfolio" />
+          <Button text="Explore Our Projects" link="/projects" />
           <br />
           <Button text="Contact" ids="contact" />
         </div>

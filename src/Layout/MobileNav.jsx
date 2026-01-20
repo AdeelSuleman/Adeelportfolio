@@ -43,7 +43,7 @@ const MobileNav = () => {
       id: "portfolio",
       title: "Portfolio",
       icon: BsPersonWorkspace,
-      url: "",
+      url: "/projects",
     },
     {
       id: "contact",
@@ -77,7 +77,13 @@ const MobileNav = () => {
           <Link to={menu.url} key={i}>
             <li
               className="flex flex-col items-center pt-4 cursor-pointer"
-              onClick={() => setActive(i)}
+              onClick={() => {
+                setActive(i);
+                const section = document.getElementById(menu.id);
+                if (section) {
+                  section.scrollIntoView({ behavior: "smooth" });
+                }
+              }}
             >
               <div
                 className={`xs:text-2xl sm:text-3xl duration-500 ${

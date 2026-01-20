@@ -27,7 +27,7 @@ export const navLinks = [
       id: "portfolio",
       title: "Portfolio",
       icon: BsPersonWorkspace,
-      url: "",
+      url: "/projects",
     },
     {
       id: "contact",

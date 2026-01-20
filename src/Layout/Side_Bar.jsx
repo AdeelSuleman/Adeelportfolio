@@ -65,10 +65,11 @@ const Side_bar = ({ onClose, visible }) => {
   return (
     <nav
       ref={navRef}
-      className="fixed inset-0 ml-auto py-6 px-5 h-[100vh] z-50 
+      className="fixed inset-0 ml-auto py-6 px-5 h-[100vh] 
       lg:hidden text-black bg-[#0b132b] overflow-hidden"
       aria-label="Sidebar Navigation"
     >
+    <div className="z-50 relative">
       {/* Header */}
       <div className="w-full h-20 relative flex justify-between items-center">
         <Link
@@ -103,12 +104,18 @@ const Side_bar = ({ onClose, visible }) => {
       </div>
 
       {/* Menu */}
-      <ul ref={ulRef}>
+      <ul ref={ulRef} className="bg-[#0b132b] relative z-20">
         {navLinks.map((navMenu) => (
           <li key={navMenu.id} className="my-5">
             <NavLink
               to={navMenu.url}
-              onClick={closeSidebar}
+              onClick={() => {
+              closeSidebar;
+              const section = document.getElementById(navMenu.id);
+                if (section) {
+                  section.scrollIntoView({ behavior: "smooth" });
+                }
+              }}
               className="pl-3 font-outfit text-white flex items-center gap-2.5
               text-[1.7rem] xs:text-[1rem]"
             >
@@ -122,6 +129,7 @@ const Side_bar = ({ onClose, visible }) => {
           </li>
         ))}
       </ul>
+    </div>
     </nav>
   );
 };

@@ -1,7 +1,7 @@
 import { styles } from "../Styles.js";
 import { useState, useEffect, memo } from "react";
 import Logo from "../assets/as-logo.png";
-import { menu } from "../assets/index.js";
+import menu from "../assets/menu.svg";
 import Side_bar from "./Side_Bar.jsx";
 import { Link } from "react-router-dom";
 import { navLinks } from "../Data/data.js";
@@ -60,7 +60,7 @@ const Navbar = () => {
   return (
     <nav
       className={`${styles.paddingX} w-full flex items-center py-3 fixed top-0 z-[1]
-      ${scroll ? "bg-[#0b132b] -z-10 transition-all duration-[2.5]" : "bg-transparent"}`}
+      ${scroll ? "bg-[#0b132b] z-40 transition-all duration-[2.5]" : "bg-transparent"}`}
     >
       <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
         <Link to="/" className="flex items-center gap-2">
@@ -84,7 +84,7 @@ const Navbar = () => {
           </motion.p>
         </Link>
 
-        <ul className="list-none hidden sm:flex flex-row gap-10">
+        <ul className="list-none hidden lg:flex flex-row gap-10">
           {navLinks.map((items, index) => (
             <motion.li
               key={items.id}
@@ -107,7 +107,7 @@ const Navbar = () => {
           ))}
         </ul>
 
-        <div className="sm:hidden flex flex-1 justify-end items-center">
+        <div className="lg:hidden flex flex-1 justify-end items-center">
           <img
             src={menu}
             alt="Open navigation menu"

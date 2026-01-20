@@ -1,11 +1,13 @@
 import { Tilt } from "react-tilt";
 import { motion } from "framer-motion";
-import { styles } from "../Styles";
 import { fadeIn } from "../Utils/motion";
 import { SectionWrapper } from "../hoc";
 import porfile from "../assets/adeel.png";
 import "../index.css";
-import { mobile, backend, creator, web } from "../assets";
+import mobile from "../assets/mobile.png";
+import backend from "../assets/backend.png";
+import creator from "../assets/creator.png";
+import web from "../assets/web.png";
 import { Button } from "./Button";
 import { Link } from "react-router-dom";
 

@@ -11,6 +11,7 @@ function App() {
     () =>
       createBrowserRouter([
         { path: "/", element: <AppLayout /> },
+        {path:"/projects", element:<AppLayout/>}
       ]),
     []
   );
