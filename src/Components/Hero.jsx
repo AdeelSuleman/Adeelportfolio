@@ -1,11 +1,12 @@
-// import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { styles } from "../Styles";
 import { Button } from "./Button";
-import { ComputerCanvas } from "./Canvas/Computer";
+import Banner from "../assets/HeroBanner.webp"
+// import { ComputerCanvas } from "./Canvas/Computer";
 
 // ✅ Lazy load 3D canvas (BIGGEST WIN)
-// const ComputerCanvas = lazy(() => import("./Canvas/Computer"));
+const ComputerCanvas = lazy(() => import("./Canvas/Computer"));
 
 const heroVariants = {
   hidden: { y: -200, opacity: 0 },
@@ -39,12 +40,27 @@ const lineVariants = {
 };
 
 const Hero = () => {
+
+  const [showCanvas, setShowCanvas] = useState(false);
+
+  // 🧠 Load 3D AFTER first paint
+  useEffect(() => {
+    const id = requestIdleCallback(() => setShowCanvas(true));
+    return () => cancelIdleCallback(id);
+  }, []);
+
   return (
     <section
       id="home"
       className="relative w-full lg:h-[105vh] md:h-[95vh] h-[100vh] mx-auto"
       aria-label="Hero Section"
     >
+    {/* ✅ HERO IMAGE (LCP ELEMENT) */}
+    <picture className="absolute inset-0 -z-10">
+      <source src={Banner} type="image/webp" />
+      <img src={Banner} alt="Hero Banner" className="w-full h-full object-cover" />
+    </picture>
+
       <div
         className={`absolute inset-0 top-[120px] max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5`}
       >
@@ -89,8 +105,13 @@ const Hero = () => {
       </div>
 
       {/* 3D Canvas – Lazy Loaded (UI SAME) */}
+      {showCanvas && (
+        <Suspense fallback={null}>
+          <ComputerCanvas />
+        </Suspense>
+      )}
       {/* <Suspense fallback={null}> */}
-      <ComputerCanvas />
+      {/* <ComputerCanvas /> */}
       {/* </Suspense> */}
 
       {/* Scroll Indicator */}

@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import gsap from "gsap";
 import { Link, NavLink } from "react-router-dom";
 import { IoClose } from "react-icons/io5";
-import Logo from "../assets/as-logo.png";
+import Logo from "../assets/as-logo.webp";
 import { navLinks } from "../Data/data";
 import "./nav.css";
 

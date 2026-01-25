@@ -1,49 +1,53 @@
 import { OrbitControls, useTexture } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Bloom, EffectComposer, ToneMapping } from "@react-three/postprocessing";
-import { useRef, useMemo, memo } from "react";
+import { EffectComposer, Bloom } from "@react-three/postprocessing";
+import { memo, useMemo, useRef } from "react";
 import * as THREE from "three";
 
-const Cylinder = memo(() => {
-  const tex = useTexture("./ShowCase3.png");
-  const cyl = useRef();
+const Cylinder = memo(function Cylinder() {
+  const texture = useTexture("./ShowCase3.png");
+  const meshRef = useRef();
   const targetRotation = useRef(0);
   const { viewport } = useThree();
 
+  // 🔥 stable scale (no recalculation every frame)
   const scale = useMemo(() => {
     const s = viewport.width / 2.3;
     return [s, s, s];
   }, [viewport.width]);
 
   useFrame((_, delta) => {
-    if (!cyl.current) return;
+    if (!meshRef.current) return;
 
     targetRotation.current += delta * 0.15;
 
-    cyl.current.rotation.y = THREE.MathUtils.lerp(
-      cyl.current.rotation.y,
+    meshRef.current.rotation.y = THREE.MathUtils.lerp(
+      meshRef.current.rotation.y,
       targetRotation.current,
       0.05
     );
   });
 
   return (
-    <group>
-      <mesh ref={cyl} scale={scale}>
-        <cylinderGeometry args={[1, 1, 1, 80, 80, true]} />
-        <meshStandardMaterial
-          map={tex}
-          transparent
-          side={THREE.DoubleSide}
-        />
-      </mesh>
-    </group>
+    <mesh ref={meshRef} scale={scale}>
+      <cylinderGeometry args={[1, 1, 1, 80, 1, true]} />
+      <meshStandardMaterial
+        map={texture}
+        transparent
+        side={THREE.DoubleSide}
+      />
+    </mesh>
   );
 });
 
 const ProjectCylinder = () => {
   return (
-    <Canvas flat camera={{ fov: 15 }}>
+    <Canvas
+      flat
+      camera={{ fov: 15 }}
+      dpr={[1, 1.5]}     // 🔥 mobile GPU friendly
+      gl={{ antialias: true, powerPreference: "high-performance" }}
+    >
       <OrbitControls
         enableZoom={false}
         enablePan={false}
@@ -51,21 +55,19 @@ const ProjectCylinder = () => {
         maxPolarAngle={Math.PI / 2}
       />
 
-      <ambientLight />
+      <ambientLight intensity={1} />
       <Cylinder />
 
       <EffectComposer>
-        <Bloom 
+        <Bloom
           mipmapBlur
-          intensity={7.0} 
-          luminanceThreshold={1} 
-          luminanceSmoothing={2} 
-
-          />
-        <ToneMapping adaptive />
+          intensity={7}
+          luminanceThreshold={1}
+          luminanceSmoothing={2}
+        />
       </EffectComposer>
     </Canvas>
   );
 };
 
-export default ProjectCylinder;
+export default memo(ProjectCylinder);

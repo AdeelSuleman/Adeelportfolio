@@ -2,7 +2,7 @@ import { memo } from "react";
 import { styles } from "../Styles";
 import { MdEmail } from "react-icons/md";
 import { FaPhone } from "react-icons/fa6";
-import Logo from "../assets/as-logo.png";
+import Logo from "../assets/as-logo.webp";
 import { navLinks, SocialMediaLinks } from "../Data/data";
 import { Link } from "react-router-dom";
 
@@ -10,7 +10,7 @@ const Footer = () => {
   return (
     <>
       <footer className={`${styles.paddingX} bg-gray-950 py-5`}>
-        <section className="grid xs:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xs:gap-8 md:gap-10">
+        <section className="grid xs:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xs:gap-8 md:gap-10 w-[1280px] mx-auto">
           {/* Box 1 */}
           <div className="">
             <div
@@ -172,7 +172,7 @@ const Footer = () => {
           </div>
         </section>
 
-        <div className="w-full flex justify-center items-center gap-5 mx-auto border-0 border-t border-secondary pt-5 xs:mb-16 lg:mb-0 xs:mt-8">
+        <div className="w-[1280px] flex justify-center items-center gap-5 mx-auto border-0 border-t border-secondary pt-5 xs:mb-16 lg:mb-0 xs:mt-8">
           <p className="text-center text-gray-200 text-[12px]">
             Copyright © {new Date().getFullYear()} 
             <Link to="https://github.com/AdeelSuleman"> Adeel Suleman</Link>. All rights reserved.

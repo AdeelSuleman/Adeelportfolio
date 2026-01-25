@@ -19,7 +19,7 @@ const Home = () => {
 
       <div className="relative z-0 bg-[#0B0D19]">
         {/* 🔥 HERO (LCP priority) */}
-        <div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
+        <div>
           <Hero />
         </div>
 

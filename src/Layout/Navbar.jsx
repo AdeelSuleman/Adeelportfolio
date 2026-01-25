@@ -1,6 +1,6 @@
 import { styles } from "../Styles.js";
 import { useState, useEffect, memo } from "react";
-import Logo from "../assets/as-logo.png";
+import Logo from "../assets/as-logo.webp";
 import menu from "../assets/menu.svg";
 import Side_bar from "./Side_Bar.jsx";
 import { Link } from "react-router-dom";

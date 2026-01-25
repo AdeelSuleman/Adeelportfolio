@@ -2,12 +2,12 @@ import { Tilt } from "react-tilt";
 import { motion } from "framer-motion";
 import { fadeIn } from "../Utils/motion";
 import { SectionWrapper } from "../hoc";
-import porfile from "../assets/adeel.png";
+import porfile from "../assets/adeel.webp";
 import "../index.css";
-import mobile from "../assets/mobile.png";
-import backend from "../assets/backend.png";
-import creator from "../assets/creator.png";
-import web from "../assets/web.png";
+import mobile from "../assets/mobile.webp";
+import backend from "../assets/backend.webp";
+import creator from "../assets/creator.webp";
+import web from "../assets/web.webp";
 import { Button } from "./Button";
 import { Link } from "react-router-dom";
 
@@ -21,25 +21,34 @@ const ServiceCard = ({ index, title, icon }) => {
       viewport={{ once: true, margin: "-100px" }}
       className="w-full backgrund p-[1px] rounded-[20px]"
     >
-      <div className="bg-[#0b132b] rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col">
-        <img
-          src={icon}
-          alt={title}
-          loading="lazy"
-          width="64"
-          height="64"
-          className="w-16 h-16 object-contain"
-        />
-        <h3 className="text-white text-[20px] font-bold text-center">
+      <div className="bg-[#0b132b] text-white rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col">
+        <picture className="">
+          <source srcSet={icon} type="image/webp" />
+          <img
+            src={icon}
+            alt={title}
+            loading="lazy"
+            width="64"
+            height="64"
+            className="w-16 h-16 object-contain"
+          />
+        </picture>
+
+        <h1 className="text-[20px] font-bold text-center text-white">
           {title}
-        </h3>
+        </h1>
       </div>
     </motion.div>
   );
 
-  if (isMobile) return <div className="xs:w-[80%] md:w-[280px] lg:w-[250px]">{CardContent}</div>;
+  if (isMobile)
+    return (
+      <div className="xs:w-[80%] md:w-[280px] lg:w-[250px]">{CardContent}</div>
+    );
 
-  return <Tilt className="xs:w-[80%] md:w-[280px] lg:w-[250px]">{CardContent}</Tilt>;
+  return (
+    <Tilt className="xs:w-[80%] md:w-[280px] lg:w-[250px]">{CardContent}</Tilt>
+  );
 };
 
 const About = () => {
@@ -76,11 +85,11 @@ const About = () => {
             viewport={{ once: false }}
             className="mt-4 text-secondary text-[17px] max-w-3xl leading-[30px] "
           >
-          <p>
-            I’m Adeel Suleman Front-End Developer specializing in React.js,
-            Tailwind CSS, and Go High Level. I create responsive, user-focused
-            web interfaces and build smart automation workflows that help
-            businesses grow efficiently.
+            <p>
+              I’m Adeel Suleman Front-End Developer specializing in React.js,
+              Tailwind CSS, and Go High Level. I create responsive, user-focused
+              web interfaces and build smart automation workflows that help
+              businesses grow efficiently.
             </p>
           </motion.div>
         </div>
@@ -114,20 +123,25 @@ const About = () => {
             ))}
 
             {/* ✅ LCP Image Optimized */}
-            <motion.img
-              src={porfile}
-              alt="Adeel Suleman profile image"
-              loading="eager"
-              fetchpriority="high"
-              width="384"
-              height="384"
-              decoding="async"
+            <motion.picture
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.9 }}
-              className="relative w-96 object-contain"
-            />
+              className=""
+            >
+              <source srcSet={porfile} type="image/webp" />
+              <img
+                src={porfile}
+                alt="Adeel Suleman profile image"
+                loading="eager"
+                fetchpriority="high"
+                width="384"
+                height="384"
+                decoding="async"
+                className="relative w-96 object-contain"
+              />
+            </motion.picture>
           </div>
         </div>
       </section>
@@ -137,10 +151,15 @@ const About = () => {
         {[
           ["Name", "Adeel Suleman", ""],
           ["Phone", "+92 313-2445-695", "tel:+923132445695"],
-          ["Email", "adeelsuleman29@gmail.com", "mailto:adeelsuleman29@gmail.com"],
+          [
+            "Email",
+            "adeelsuleman29@gmail.com",
+            "mailto:adeelsuleman29@gmail.com",
+          ],
           ["Github", "Adeel Suleman", "https://github.com/AdeelSuleman"],
         ].map(([label, value, url]) => (
-          <Link to={url}
+          <Link
+            to={url}
             key={label}
             className="py-2 pl-3 border-gray-600 text-[14px] flex items-center gap-1"
           >

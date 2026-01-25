@@ -8,7 +8,7 @@ const Hero = () => {
     <ProjectCylinder />
 
     {/* Scroll Indicator */}
-          <div className="absolute xs:bottom-0 bottom-0 w-full flex justify-center items-center cursor-pointer z-0">
+          {/* <div className="absolute xs:bottom-0 bottom-0 w-full flex justify-center items-center cursor-pointer z-0">
             <div
               className="w-[30px] h-[54px] rounded-3xl border-2 border-secondary flex justify-center items-start p-1 cursor-pointer"
               onClick={() => {
@@ -29,7 +29,7 @@ const Hero = () => {
                 aria-hidden="true"
               />
             </div>
-          </div>
+          </div> */}
     </section>
   )
 }

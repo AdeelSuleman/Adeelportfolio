@@ -19,6 +19,8 @@ const ExperienceCard = memo(({ experience }) => (
     iconStyle={{ background: experience.iconBg }}
     icon={
       <div className="flex justify-center items-center w-full h-full">
+      <picture className="flex flex-col justify-center items-center">
+        <source srcSet={experience.icon} type="image/webp" />
         <img
           src={experience.icon}
           alt={`${experience.company_name} logo`}
@@ -28,6 +30,7 @@ const ExperienceCard = memo(({ experience }) => (
           height="48"
           className="w-[60%] h-[60%] object-contain"
         />
+      </picture>
       </div>
     }
   >

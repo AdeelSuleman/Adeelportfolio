@@ -1,5 +1,5 @@
 import React from 'react'
-import Logo from "../assets/as-logo.png";
+import Logo from "../assets/as-logo.webp";
 import "./AppLoader.css";
 
 const AppLoader = () => {

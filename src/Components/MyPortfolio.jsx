@@ -2,7 +2,7 @@ import React, { memo } from "react";
 import { SectionWrapper } from "../hoc";
 import { motion } from "framer-motion";
 import { textVariant } from "../Utils/motion";
-import PortfolioBanner from "../assets/Portfolio/PortfolioBanner.png";
+import PortfolioBanner from "../assets/Portfolio/PortfolioBanner.webp";
 import { styles } from "../Styles";
 import "../index.css";
 import { Button } from "./Button";
@@ -19,16 +19,20 @@ const MyPortfolio = () => {
           xs:order-1
           lg:w-[90%] lg:order-2"
       >
-        <img
+        <picture className="">
+          <source srcSet={PortfolioBanner} type="image/webp" />
+          <img
           src={PortfolioBanner}
           alt="Adeel Suleman working on portfolio projects"
           loading="eager"
           fetchpriority="high"
           decoding="async"
-          width="1600"
-          height="900"
+          // width="1600"
+          // height="900"
           className="w-full h-full rounded-xl"
-        />
+          />
+        </picture>
+        
       </div>
 
       {/* Right Side (Content) */}

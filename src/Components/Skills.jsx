@@ -108,15 +108,18 @@ const SkillCard = memo(({ skill, index }) => {
             xs:w-[78px] xs:h-[78px]
             lg:w-[100px] lg:h-[100px]"
         >
-          <img
-            src={skill.icon}
-            alt={skill.name}
-            loading="lazy"
-            decoding="async"
-            width="64"
-            height="64"
-            className="xs:w-12 xs:h-12 lg:w-16 lg:h-16 object-contain"
-          />
+          <picture>
+            <source src={skill.icon} type="image/webp" />
+            <img
+              src={skill.icon}
+              alt={skill.name}
+              loading="lazy"
+              decoding="async"
+              width="64"
+              height="64"
+              className="xs:w-12 xs:h-12 lg:w-16 lg:h-16 object-contain"
+            />
+          </picture>
         </div>
       </motion.div>
     </section>

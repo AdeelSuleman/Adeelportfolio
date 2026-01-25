@@ -20,13 +20,10 @@ export default {
       },
       screens: {
         xs: "320px",
-        sm: "625px",
+        sm: "640px",
         md: "768px",
         lg: "1024px",
         xl: "1280px",
-      },
-      backgroundImage: {
-        "hero-pattern": "url('/src/assets/preview (3).jpg')",
       },
       animation: {
     'spin-slow': 'spin 8s linear infinite',
