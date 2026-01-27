@@ -20,15 +20,15 @@ const MyPortfolio = () => {
           lg:w-[90%] lg:order-2"
       >
         <picture className="">
-          <source srcSet={PortfolioBanner} type="image/webp" />
+          <source srcSet={`${PortfolioBanner}?w=562&h=790&q=80 1x, ${PortfolioBanner}?w=1124&h=1580&q=85 2x`} type="image/webp" />
           <img
           src={PortfolioBanner}
           alt="Adeel Suleman working on portfolio projects"
           loading="eager"
           fetchpriority="high"
           decoding="async"
-          // width="1600"
-          // height="900"
+          width="562"
+          height="790"
           className="w-full h-full rounded-xl"
           />
         </picture>

@@ -1,5 +1,7 @@
 import { memo, useRef, useCallback } from "react";
 import { FaGithub } from "react-icons/fa";
+import { FaArrowUpRightFromSquare } from "react-icons/fa6";
+import { FaArrowRightFromBracket } from "react-icons/fa6";
 import {
   motion,
   useMotionValue,
@@ -7,6 +9,7 @@ import {
   useMotionTemplate,
 } from "framer-motion";
 import "../index.css";
+import { Link } from "react-router-dom";
 
 const ROTATION_RANGE = 32.5;
 const HALF = ROTATION_RANGE / 2;
@@ -65,7 +68,7 @@ const Cart = ({ index, project }) => {
         onMouseLeave={handleMouseLeave}
         style={{ transformStyle: "preserve-3d", transform }}
         className="relative bg-gray-500 shadow-xl rounded-2xl w-full
-          xs:h-[460px] sm:h-[490px] md:h-[480px] lg:h-[525px] xl:h-[485px] 2xl:h-[495px]"
+          xs:h-[410px] sm:h-[440px] md:h-[360px] lg:h-[350px] xl:h-[400px]"
       >
         <div
           style={{
@@ -74,13 +77,13 @@ const Cart = ({ index, project }) => {
           }}
           className="absolute top-0 inset-0 rounded-2xl overflow-hidden bg-[#0b132b] p-3"
         >
-          <div className="relative w-full h-auto">
+          <div className="relative w-full h-auto outline-none border-none">
             <img
               src={project.P_Banner}
               alt={project.P_Name}
               loading="lazy"
               decoding="async"
-              className="w-full h-full rounded-t-xl object-cover"
+              className="w-full h-full rounded-t-xl object-cover outline-none border-none"
             />
 
             {/* Github Link */}
@@ -97,7 +100,7 @@ const Cart = ({ index, project }) => {
             </div>
           </div>
 
-          <div className="p-5">
+          <div className="pt-2">
             <h3 className="text-[#d68c45] font-bold text-[24px]">
               {project.P_Name}
             </h3>
@@ -106,7 +109,7 @@ const Cart = ({ index, project }) => {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2 px-5">
+          <div className="flex flex-wrap gap-2 py-2">
             {project.P_Technologies.map((tech, i) => (
               <p
                 key={i}
@@ -116,6 +119,27 @@ const Cart = ({ index, project }) => {
                 #{tech.P_Tech_Label}
               </p>
             ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center py-2 gap-3">
+            {/* Button 1  */}
+            <a href={project.P_LiveDemo_URL} target="_blank">
+              <button className="px-3 py-2 flex justify-between items-center gap-2 xs:text-[12px] md:text-[10px] xl:text-[12px] text-white bg-[#b17339] rounded-xl focus:outline-none focus:ring-0">
+                <span className="">Live Preview</span>
+                <FaArrowUpRightFromSquare />
+              </button>
+            </a>
+
+            {/* Button 2  */}
+            <Link to={`/case-study/${project.P_ID}`}>
+              <button
+                className="px-3 py-2 flex justify-between items-center gap-2 xs:text-[12px] md:text-[10px] xl:text-[12px] text-white bg-[#a72227] rounded-xl focus:outline-none focus:ring-0"
+                type="button"
+              >
+                <span className="">Read Case Study</span>
+                <FaArrowRightFromBracket />
+              </button>
+            </Link>
           </div>
         </div>
       </motion.div>

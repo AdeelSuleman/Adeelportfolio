@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ImHome } from "react-icons/im";
 import { BsFillPersonVcardFill } from "react-icons/bs";
 import { RiUserSettingsFill } from "react-icons/ri";
@@ -9,6 +9,7 @@ import { IoIosContacts } from "react-icons/io";
 const MobileNav = () => {
   const location = useLocation();
   const [active, setActive] = useState(0);
+  const navigate = useNavigate();
 
   // ✅ URL based active logic
   useEffect(() => {
@@ -19,6 +20,8 @@ const MobileNav = () => {
       setActive(currentIndex);
     }
   }, [location.pathname]);
+
+  
 
   const menu = [
     {
@@ -74,16 +77,20 @@ const MobileNav = () => {
         />
 
         {menu.map((menu, i) => (
-          <Link to={menu.url} key={i}>
             <li
+              key={i}
               className="flex flex-col items-center pt-4 cursor-pointer"
               onClick={() => {
-                setActive(i);
-                const section = document.getElementById(menu.id);
-                if (section) {
-                  section.scrollIntoView({ behavior: "smooth" });
-                }
-              }}
+      setActive(i);
+
+      if (!menu.url || menu.url === "/") {
+        navigate("/", {
+          state: { scrollTo: menu.id },
+        });
+      } else {
+        navigate(menu.url);
+      }
+    }}
             >
               <div
                 className={`xs:text-2xl sm:text-3xl duration-500 ${
@@ -103,7 +110,6 @@ const MobileNav = () => {
                 {menu.title}
               </h1>
             </li>
-          </Link>
         ))}
       </ul>
     </div>

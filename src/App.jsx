@@ -1,20 +1,21 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import AppLayout from "./Layout/AppLayout";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, lazy, Suspense } from "react";
 import AppLoader from "./Loader/AppLoader";
+
+// ✅ Lazy load layouts - only load when route is accessed
+const AppLayout = lazy(() => import("./Layout/AppLayout"));
+
+// ✅ Router with lazy-loaded pages
+const createLazyRouter = () =>
+  createBrowserRouter([
+    { path: "/", element: <Suspense fallback={null}><AppLayout /></Suspense> },
+    { path: "/projects", element: <Suspense fallback={null}><AppLayout /></Suspense> },
+    { path: "/case-study/:id", element: <Suspense fallback={null}><AppLayout /></Suspense> }
+  ]);
 
 function App() {
   const [loading, setLoading] = useState(true);
-
-  // ✅ Router memoized (IMPORTANT for performance)
-  const router = useMemo(
-    () =>
-      createBrowserRouter([
-        { path: "/", element: <AppLayout /> },
-        {path:"/projects", element:<AppLayout/>}
-      ]),
-    []
-  );
+  const [router] = useState(() => createLazyRouter());
 
   useEffect(() => {
     // 🔒 Lock scroll
@@ -39,8 +40,10 @@ function App() {
         </div>
       )}
 
-      {/* ✅ Always render app (good for LCP & SEO) */}
-      <RouterProvider router={router} />
+      {/* ✅ Lazy load router */}
+      <Suspense fallback={null}>
+        <RouterProvider router={router} />
+      </Suspense>
     </>
   );
 }

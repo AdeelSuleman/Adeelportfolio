@@ -1,8 +1,9 @@
-import React, { lazy, Suspense, memo } from "react";
+import React, { lazy, Suspense, memo, useEffect } from "react";
 import Navbar from "../Layout/Navbar";
 import Hero from "../Components/Hero";
 import Footer from "../Layout/Footer";
 import MobileNav from "../Layout/MobileNav";
+import { useLocation } from "react-router-dom";
 
 // 🔥 Lazy load heavy sections (NO UI CHANGE)
 const About = lazy(() => import("../Components/About"));
@@ -14,6 +15,21 @@ const Contact = lazy(() => import("../Components/Contact"));
 const StarsCanvas = lazy(() => import("../Components/Canvas/Stars"));
 
 const Home = () => {
+
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.state?.scrollTo) {
+      const section = document.getElementById(location.state.scrollTo);
+
+      if (section) {
+        setTimeout(() => {
+          section.scrollIntoView({ behavior: "smooth" });
+        }, 200);
+      }
+    }
+  }, [location]);
+
   return (
     <main className="overflow-x-hidden">
 

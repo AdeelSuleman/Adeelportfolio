@@ -7,10 +7,20 @@ const Stars = memo((props) => {
   const ref = useRef();
 
   // ✅ geometry sirf ek dafa generate hogi
-  const sphere = useMemo(
-    () => random.inSphere(new Float32Array(5000), { radius: 1.2 }),
-    []
-  );
+  const sphere = useMemo(() => {
+    const positions = new Float32Array(5000);
+    // ✅ Validate and ensure all values are numbers
+    const generated = random.inSphere(positions, { radius: 1.2 });
+    
+    // ✅ Check for NaN values and replace with valid numbers
+    for (let i = 0; i < generated.length; i++) {
+      if (!isFinite(generated[i])) {
+        generated[i] = 0;
+      }
+    }
+    
+    return generated;
+  }, []);
 
   useFrame((_, delta) => {
     if (!ref.current) return;

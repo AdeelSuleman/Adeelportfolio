@@ -1,4 +1,4 @@
-import { memo, useRef } from "react";
+import { memo, useRef, useState, useCallback } from "react";
 import { SectionWrapper } from "../hoc";
 import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
 import { fadeIn } from "../Utils/motion";
@@ -53,9 +53,10 @@ const skillsData = [
 // ✅ Single Skill Card (memoized)
 const SkillCard = memo(({ skill, index }) => {
   const ref = useRef(null);
+  const [isEnabled, setIsEnabled] = useState(false);
+  let throttleTimer = useRef(null);
 
   const ROTATION_RANGE = 32.5;
-  const HALF_ROTATION_RANGE = ROTATION_RANGE / 2;
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -67,28 +68,37 @@ const SkillCard = memo(({ skill, index }) => {
     rotateX(${xSpring}deg) rotateY(${ySpring}deg)
   `;
 
-  const handleMouseMove = (e) => {
+  const handleMouseMove = useCallback((e) => {
+    // Throttle: only update every 16ms (60fps)
+    if (throttleTimer.current) return;
+    
     if (!ref.current) return;
-
     const rect = ref.current.getBoundingClientRect();
     const mouseX = (e.clientX - rect.left) / rect.width;
     const mouseY = (e.clientY - rect.top) / rect.height;
 
     x.set((mouseY - 0.5) * -ROTATION_RANGE);
     y.set((mouseX - 0.5) * ROTATION_RANGE);
-  };
 
-  const handleMouseLeave = () => {
+    throttleTimer.current = true;
+    setTimeout(() => { throttleTimer.current = null; }, 16);
+  }, [x, y]);
+
+  const handleMouseLeave = useCallback(() => {
     x.set(0);
     y.set(0);
-  };
+  }, [x, y]);
 
   return (
     <section className="flex flex-col items-center">
       <motion.div
         ref={ref}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
+        onMouseEnter={() => setIsEnabled(true)}
+        onMouseMove={isEnabled ? handleMouseMove : undefined}
+        onMouseLeave={() => {
+          setIsEnabled(false);
+          handleMouseLeave();
+        }}
         style={{
           transformStyle: "preserve-3d",
           transform,
@@ -109,7 +119,7 @@ const SkillCard = memo(({ skill, index }) => {
             lg:w-[100px] lg:h-[100px]"
         >
           <picture>
-            <source src={skill.icon} type="image/webp" />
+            <source srcSet={`${skill.icon}?w=64&h=64&q=75 1x, ${skill.icon}?w=128&h=128&q=80 2x`} type="image/webp" />
             <img
               src={skill.icon}
               alt={skill.name}
@@ -128,7 +138,7 @@ const SkillCard = memo(({ skill, index }) => {
 
 const Skills = () => {
   return (
-    <section id="services" className="p-10 grid gap-10 xs:grid-cols-2 lg:grid-cols-7">
+    <section id="services" className="flex flex-wrap justify-evenly xs:gap-5 sm:p-5 sm:gap-6 md:gap-10 xl:p-10">
       {skillsData.map((skill, index) => (
         <SkillCard key={skill.name} skill={skill} index={index} />
       ))}

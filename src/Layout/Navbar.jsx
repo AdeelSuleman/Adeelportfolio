@@ -1,5 +1,5 @@
 import { styles } from "../Styles.js";
-import { useState, useEffect, memo } from "react";
+import { useState, useEffect, useRef, memo } from "react";
 import Logo from "../assets/as-logo.webp";
 import menu from "../assets/menu.svg";
 import Side_bar from "./Side_Bar.jsx";
@@ -42,6 +42,7 @@ const Navbar = () => {
   const [active, setActive] = useState("");
   const [scroll, setScroll] = useState(false);
   const [showMyModal, setShowMyModal] = useState(false);
+  const scrollTimeoutRef = useRef(null);
 
   useEffect(() => {
     let lastScroll = false;
@@ -53,8 +54,20 @@ const Navbar = () => {
       }
     };
 
-    window.addEventListener("scroll", changecolor, { passive: true });
-    return () => window.removeEventListener("scroll", changecolor);
+    // Throttle scroll events to improve performance
+    const handleScroll = () => {
+      if (scrollTimeoutRef.current) return;
+      changecolor();
+      scrollTimeoutRef.current = setTimeout(() => {
+        scrollTimeoutRef.current = null;
+      }, 100);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+    };
   }, []);
 
   return (
@@ -66,8 +79,11 @@ const Navbar = () => {
         <Link to="/" className="flex items-center gap-2">
           <motion.img
             src={Logo}
+            srcSet={`${Logo}?w=50&h=50&q=75 1x, ${Logo}?w=100&h=100&q=80 2x`}
             alt="Adeel Suleman logo"
             className="w-[50px] h-[50px] object-contain bg-[#d68c45] rounded-full"
+            width="50"
+            height="50"
             variants={logoVariant}
             initial="hidden"
             animate="visible"

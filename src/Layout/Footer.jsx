@@ -10,7 +10,7 @@ const Footer = () => {
   return (
     <>
       <footer className={`${styles.paddingX} bg-gray-950 py-5`}>
-        <section className="grid xs:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xs:gap-8 md:gap-10 w-[1280px] mx-auto">
+        <section className="grid xs:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xs:gap-8 md:gap-10 xl:w-[1280px] mx-auto">
           {/* Box 1 */}
           <div className="">
             <div
@@ -74,23 +74,19 @@ const Footer = () => {
             </h1>
 
             <ul className="mt-5 flex flex-col gap-2">
-              <Link to="mailto:adeelsuleman29@gmail.com">
-                <li className="list-none mt-2 flex items-center xs:justify-center md:justify-start gap-2 group cursor-pointer">
-                  <MdEmail className="text-[16px] group-hover:text-[#d68c45]" />
-                  <p className="text-[13px] group-hover:text-[#d68c45]">
-                    adeelsuleman29@gmail.com
-                  </p>
-                </li>
-              </Link>
+              <li className="list-none mt-2 flex items-center xs:justify-center md:justify-start gap-2 group cursor-pointer">
+                <MdEmail className="text-[16px] group-hover:text-[#d68c45]" />
+                <a href="mailto:adeelsuleman29@gmail.com" className="text-[13px] group-hover:text-[#d68c45]">
+                  adeelsuleman29@gmail.com
+                </a>
+              </li>
 
-              <Link to="tel:+923132445695">
-                <li className="list-none mt-2 flex items-center xs:justify-center md:justify-start gap-2 group cursor-pointer">
-                  <FaPhone className="text-[16px] group-hover:text-[#d68c45] transition-all transition-color duration-300" />
-                  <p className="text-[13px] group-hover:text-[#d68c45] transition-all transition-color duration-300">
-                    +92 313 2445 695
-                  </p>
-                </li>
-              </Link>
+              <li className="list-none mt-2 flex items-center xs:justify-center md:justify-start gap-2 group cursor-pointer">
+                <FaPhone className="text-[16px] group-hover:text-[#d68c45] transition-all transition-color duration-300" />
+                <a href="tel:+923132445695" className="text-[13px] group-hover:text-[#d68c45] transition-all transition-color duration-300">
+                  +92 313 2445 695
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -103,7 +99,7 @@ const Footer = () => {
             <ul className="mt-5 grid items-center xs:grid-cols-6 xs:justify-center md:grid-cols-6 lg:grid-cols-2 gap-2">
               {/* Social Media Links */}
               {SocialMediaLinks.map((socialmedia, i) => (
-                <Link to={socialmedia.url} key={i}>
+                <a to={socialmedia.url} key={i}>
                   <li
                     className="group flex justify-center lg:justify-start items-center gap-2 relative overflow-hidden cursor-pointer"
                     style={{
@@ -166,13 +162,13 @@ const Footer = () => {
                       }
                     `}</style>
                   </li>
-                </Link>
+                </a>
               ))}
             </ul>
           </div>
         </section>
 
-        <div className="w-[1280px] flex justify-center items-center gap-5 mx-auto border-0 border-t border-secondary pt-5 xs:mb-16 lg:mb-0 xs:mt-8">
+        <div className="xl:w-[1280px] flex justify-center items-center gap-5 mx-auto border-0 border-t border-secondary pt-5 xs:mb-16 lg:mb-0 xs:mt-8">
           <p className="text-center text-gray-200 text-[12px]">
             Copyright © {new Date().getFullYear()} 
             <Link to="https://github.com/AdeelSuleman"> Adeel Suleman</Link>. All rights reserved.

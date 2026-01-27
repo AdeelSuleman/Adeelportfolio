@@ -1,7 +1,7 @@
 import { useEffect, useRef, memo } from "react";
 import PropTypes from "prop-types";
 import gsap from "gsap";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { IoClose } from "react-icons/io5";
 import Logo from "../assets/as-logo.webp";
 import { navLinks } from "../Data/data";
@@ -10,6 +10,7 @@ import "./nav.css";
 const Side_bar = ({ onClose, visible }) => {
   const navRef = useRef(null);
   const ulRef = useRef(null);
+  const navigate = useNavigate();
 
   const closeSidebar = () => {
     gsap.to(navRef.current, {
@@ -19,6 +20,21 @@ const Side_bar = ({ onClose, visible }) => {
       ease: "power3.inOut",
       onComplete: onClose,
     });
+  };
+
+  const handleNavClick = (navMenu) => {
+    closeSidebar();
+  
+    // Section based
+    if (!navMenu.url || navMenu.url === "/") {
+      navigate("/", {
+        state: { scrollTo: navMenu.id }
+      });
+      return;
+    }
+  
+    // Page based
+    navigate(navMenu.url);
   };
 
   useEffect(() => {
@@ -74,8 +90,8 @@ const Side_bar = ({ onClose, visible }) => {
       <div className="w-full h-20 relative flex justify-between items-center">
         <Link
           to="/"
+          onClick={() => handleNavClick({ id: "home", url: "/" })}
           className="flex items-center gap-2"
-          onClick={closeSidebar}
         >
           <img
             src={Logo}
@@ -108,14 +124,11 @@ const Side_bar = ({ onClose, visible }) => {
         {navLinks.map((navMenu) => (
           <li key={navMenu.id} className="my-5">
             <NavLink
-              to={navMenu.url}
-              onClick={() => {
-              closeSidebar;
-              const section = document.getElementById(navMenu.id);
-                if (section) {
-                  section.scrollIntoView({ behavior: "smooth" });
-                }
-              }}
+              to={navMenu.url || "/"}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(navMenu);
+                }}
               className="pl-3 font-outfit text-white flex items-center gap-2.5
               text-[1.7rem] xs:text-[1rem]"
             >

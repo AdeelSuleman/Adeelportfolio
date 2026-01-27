@@ -9,11 +9,11 @@ import Banner from "../assets/HeroBanner.webp"
 const ComputerCanvas = lazy(() => import("./Canvas/Computer"));
 
 const heroVariants = {
-  hidden: { y: -200, opacity: 0 },
+  hidden: { y: 0, opacity: 1 },
   visible: {
     y: 0,
     opacity: 1,
-    transition: { duration: 1.5, delay: 0.5 },
+    transition: { duration: 1.5, delay: 0 },
   },
 };
 
@@ -22,7 +22,7 @@ const subTextVariants = {
   visible: {
     y: 0,
     opacity: 1,
-    transition: { duration: 1.5, delay: 0.3 },
+    transition: { duration: 1.5, delay: 0.1 },
   },
 };
 
@@ -33,7 +33,7 @@ const lineVariants = {
     opacity: 1,
     transition: {
       duration: 1.5,
-      delay: 0.5,
+      delay: 0.2,
       ease: "easeInOut",
     },
   },
@@ -57,7 +57,7 @@ const Hero = () => {
     >
     {/* ✅ HERO IMAGE (LCP ELEMENT) */}
     <picture className="absolute inset-0 -z-10">
-      <source src={Banner} type="image/webp" />
+      <source srcSet={Banner} type="image/webp" />
       <img src={Banner} alt="Hero Banner" className="w-full h-full object-cover" />
     </picture>
 

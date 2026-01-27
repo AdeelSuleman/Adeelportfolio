@@ -5,7 +5,7 @@ const Work = lazy(() => import("./Work"));
 
 const Portfolio = () => {
   return (
-    <main className="overflow-x-hidden bg-[#0B0D19]">
+    <main className="overflow-x-hidden bg-[#0B0D19] w-full">
       <Suspense fallback={null}>
         <Hero />
         <Work />

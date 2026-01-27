@@ -53,7 +53,7 @@ const Work = () => {
   }, [projects, selectedCategory]);
 
   return (
-    <section id="project">
+    <section id="project" className="p-0 xs:-mt-28 xl:-mt-24">
       <div>
         <p className={`${styles.sectionSubText} text-center`}>My Work</p>
         <h2 className={`${styles.sectionHeadText} text-center`}>Projects.</h2>
@@ -87,9 +87,9 @@ const Work = () => {
 
       {/* Projects Grid (UI SAME) */}
       <div className="mt-20 grid 
-              xs:grid-cols-1 xs:w-[90%] xs:mx-auto 
-              md:grid-cols-2 md:w-full 
-              xl:grid-cols-3 gap-8">
+              xs:grid-cols-1 xs:w-[90%] xs:mx-auto xs:gap-4
+              md:grid-cols-2 md:w-full  
+              lg:grid-cols-3 lg:gap-5 xl:gap-8">
         {filteredProjects.map((project, index) => (
           <MemoCart
             key={project.P_ID ?? index}
