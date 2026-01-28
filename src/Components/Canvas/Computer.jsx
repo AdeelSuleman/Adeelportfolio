@@ -3,8 +3,6 @@ import { Canvas } from "@react-three/fiber";
 import { OrbitControls, useGLTF, Preload } from "@react-three/drei";
 import CanvasLoader from "../Loader";
 
-// ✅ Preload GLTF (BIG WIN)
-useGLTF.preload("./desktop_pc/scene.gltf");
 
 const Computer = memo(({ isMobile }) => {
   const computer = useGLTF("./desktop_pc/scene.gltf");
