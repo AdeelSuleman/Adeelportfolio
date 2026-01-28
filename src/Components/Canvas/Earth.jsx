@@ -6,7 +6,7 @@ import CanvasLoader from "../Loader";
 
 const Earth = () => {
   // NOTE: public/ assets should be referenced from site root (Vite/Vercel build safe)
-  const earth = useGLTF("/planet/scene.gltf");
+  const earth = useGLTF("./planet/scene.gltf");
 
   return (
     <primitive object={earth.scene} scale={2.5} position-y={0} rotation-y={0} />
@@ -23,7 +23,7 @@ const EarthCanvas = () => {
         if (entry.isIntersecting) {
           setShouldRender(true);
           // Preload the model when visible
-          useGLTF.preload("/planet/scene.gltf");
+          useGLTF.preload("./planet/scene.gltf");
         }
       },
       { threshold: 0.1 }
