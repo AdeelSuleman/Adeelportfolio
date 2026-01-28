@@ -5,7 +5,8 @@ import CanvasLoader from "../Loader";
 
 
 const Computer = memo(({ isMobile }) => {
-  const computer = useGLTF("./desktop_pc/scene.gltf");
+  // NOTE: public/ assets should be referenced from site root (Vite/Vercel build safe)
+  const computer = useGLTF("/desktop_pc/scene.gltf");
 
   return (
     <mesh>
