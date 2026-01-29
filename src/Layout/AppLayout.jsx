@@ -9,7 +9,7 @@ import MobileNav from "./MobileNav";
 // ✅ Lazy load pages - only loaded when needed
 const Home = lazy(() => import("../Pages/Home"));
 const Portfolio = lazy(() => import("../Pages/PorfolioPage/Portfolio"));
-const CaseStudy = lazy(() => import("../Pages/Case_Study_Page/CaseStudy"));
+// const CaseStudy = lazy(() => import("../Pages/Case_Study_Page/CaseStudy"));
 
 const AppLayout = () => {
   // const { pathname } = useLocation();
@@ -24,7 +24,7 @@ const AppLayout = () => {
       <Suspense fallback={null}>
         {location.pathname === "/" && <Home />}
         {location.pathname === "/projects" && <Portfolio /> }
-        {location.pathname.startsWith("/case-study") && <CaseStudy/>}
+        {/* {location.pathname.startsWith("/case-study") && <CaseStudy/>} */}
       </Suspense>
       
       <Footer/>

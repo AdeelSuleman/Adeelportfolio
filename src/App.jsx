@@ -10,7 +10,7 @@ const createLazyRouter = () =>
   createBrowserRouter([
     { path: "/", element: <Suspense fallback={null}><AppLayout /></Suspense> },
     { path: "/projects", element: <Suspense fallback={null}><AppLayout /></Suspense> },
-    { path: "/case-study/:id", element: <Suspense fallback={null}><AppLayout /></Suspense> }
+    // { path: "/case-study/:id", element: <Suspense fallback={null}><AppLayout /></Suspense> }
   ]);
 
 function App() {
