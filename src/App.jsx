@@ -1,5 +1,6 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { useEffect, useState, lazy, Suspense } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import AppLoader from "./Loader/AppLoader";
 
 // ✅ Lazy load layouts - only load when route is accessed
@@ -44,6 +45,7 @@ function App() {
       <Suspense fallback={null}>
         <RouterProvider router={router} />
       </Suspense>
+      <Analytics />
     </>
   );
 }
