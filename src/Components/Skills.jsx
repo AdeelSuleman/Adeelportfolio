@@ -3,51 +3,28 @@ import { SectionWrapper } from "../hoc";
 import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
 import { fadeIn } from "../Utils/motion";
 
-// Images
-import MsOffice from "../assets/tech/office.webp";
-import html from "../assets/tech/html.webp";
-import css from "../assets/tech/cSs.webp";
-import tailwind from "../assets/tech/tailwind.webp";
-import bootstrap from "../assets/tech/bootStrap.webp";
-import reactBootstrap from "../assets/tech/reactBootstrap.webp";
-import material from "../assets/tech/material.webp";
-import highLevel from "../assets/tech/GHL.webp";
-import javascript from "../assets/tech/javascript.webp";
-import jquery from "../assets/tech/jquery.webp";
-import react from "../assets/tech/react.webp";
-import three from "../assets/tech/threejs.webp";
-import redux from "../assets/tech/redux.webp";
-import express from "../assets/tech/express.webp";
-import php from "../assets/tech/php.webp";
-import mongo from "../assets/tech/mongodb.webp";
-import mysql from "../assets/tech/mysql.webp";
-import sql from "../assets/tech/sql.webp";
-import git from "../assets/tech/git.webp";
-import pabbly from "../assets/tech/pabbly.webp";
-import zapier from "../assets/tech/zapier.webp";
-
 const skillsData = [
-  { name: "Ms Office", icon: MsOffice },
-  { name: "Html", icon: html },
-  { name: "CSS", icon: css },
-  { name: "Tailwind CSS", icon: tailwind },
-  { name: "BootStrap", icon: bootstrap },
-  { name: "React BootStrap", icon: reactBootstrap },
-  { name: "Material UI", icon: material },
-  { name: "Go High Level", icon: highLevel },
-  { name: "JavaScript", icon: javascript },
-  { name: "JQuery", icon: jquery },
-  { name: "React Js", icon: react },
-  { name: "Three Js", icon: three },
-  { name: "Redux Tool Kit", icon: redux },
-  { name: "Express Js", icon: express },
-  { name: "PHP", icon: php },
-  { name: "Mongo DB", icon: mongo },
-  { name: "My SQL", icon: mysql },
-  { name: "SQL Server", icon: sql },
-  { name: "Git", icon: git },
-  { name: "Pabbly", icon: pabbly },
-  { name: "Zapier", icon: zapier },
+  { name: "Ms Office", icon: "https://i.ibb.co/xKS1VMZR/office.webp" },
+  { name: "Html", icon: "https://i.ibb.co/j9DRgTdt/html.webp" },
+  { name: "CSS", icon: "https://i.ibb.co/r22PXNhh/c-Ss.webp" },
+  { name: "Tailwind CSS", icon: "https://i.ibb.co/rRVwHFhy/tailwind.webp" },
+  { name: "BootStrap", icon: "https://i.ibb.co/rRVwHFhy/tailwind.webp" },
+  { name: "React BootStrap", icon: "https://i.ibb.co/gMNhmFhK/react-Bootstrap.webp" },
+  { name: "Material UI", icon: "https://i.ibb.co/ccBVq0Jm/material.webp" },
+  { name: "Go High Level", icon: "https://i.ibb.co/8ktHVWx/GHL.webp" },
+  { name: "JavaScript", icon: "https://i.ibb.co/Fqhg7jVq/javascript.webp" },
+  { name: "JQuery", icon: "https://i.ibb.co/F4TGR7Gg/jquery.webp" },
+  { name: "React Js", icon: "https://i.ibb.co/KprCp1j6/react.webp" },
+  { name: "Three Js", icon: "https://i.ibb.co/Tq0Gj5WK/threejs.webp" },
+  { name: "Redux Tool Kit", icon: "https://i.ibb.co/LdK1NV4y/redux.webp" },
+  { name: "Express Js", icon: "https://i.ibb.co/8nRQc8S9/express.webp" },
+  { name: "PHP", icon: "https://i.ibb.co/p68r6RFY/php.webp" },
+  { name: "Mongo DB", icon: "https://i.ibb.co/PG48KLjV/mongodb.webp" },
+  { name: "My SQL", icon: "https://i.ibb.co/TD2bTqBj/mysql.webp" },
+  { name: "SQL Server", icon: "https://i.ibb.co/GQ8M7gSS/sql.webp" },
+  { name: "Git", icon: "https://i.ibb.co/vC2qLpPX/git.webp" },
+  { name: "Pabbly", icon: "https://i.ibb.co/tPv0mcN7/pabbly.webp" },
+  { name: "Zapier", icon: "https://i.ibb.co/QjKTwXS7/zapier.webp" },
 ];
 
 // ✅ Single Skill Card (memoized)

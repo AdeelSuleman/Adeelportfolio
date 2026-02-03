@@ -2,7 +2,7 @@
  import { styles } from "../Styles"
  import { staggerContainer } from "../Utils/motion"
  
- const SectionWrapper = (Component, idName) => function HOC() {
+ const SectionWrapper = (Component, idName) => function HOC(props) {
     return(
         <motion.section
             variants={staggerContainer()}
@@ -14,7 +14,7 @@
             <span className="hash-span" id={idName}>
                 &nbsp;
             </span>
-            <Component/>
+            <Component {...props}/>
         </motion.section>
     )
  }

@@ -1,12 +1,26 @@
-import { memo } from "react";
+import { memo, useEffect, useState } from "react";
 import { styles } from "../Styles";
 import { MdEmail } from "react-icons/md";
 import { FaPhone } from "react-icons/fa6";
 import Logo from "../assets/as-logo.webp";
 import { navLinks, SocialMediaLinks } from "../Data/data";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Footer = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [active, setActive] = useState(0);
+
+  // URL Based Active Logic
+  useEffect(() => {
+    const currentIndex = navLinks.findIndex(
+      (item) => item.url === location.pathname ||
+      (location.pathname.startsWith("/case-study") && item.url === "/projects")
+    );
+    if (currentIndex !== -1) {
+      setActive(currentIndex);
+    }
+  }, [location.pathname]);
   return (
     <>
       <footer className={`${styles.paddingX} bg-gray-950 py-5`}>
@@ -50,18 +64,33 @@ const Footer = () => {
             </h1>
 
             <ul className="mt-5 flex flex-col gap-2">
-              {navLinks.map((link) => (
-                <li className="list-none mt-2 text-center" key={link.id}>
-                  <Link
+              {navLinks.map((link, i) => (
+                <li
+                  key={i}
+                  className={`list-none -z-0 mt-2 text-center text-[13px] text-white flex justify-center items-center gap-2 hover:scale-105 hover:font-semibold hover:text-[#d68c45] cursor-pointer transition-all duration-300
+                  ${i === active ? "text-red-500 scale-105" : "text-white"}`}
+                  onClick={() => {
+                    setActive(i);
+
+                    if (!link.url || link.url === "/") {
+                      navigate("/", {
+                        state: { scrollTo: link.id },
+                      });
+                    } else {
+                      navigate(link.url);
+                    }
+                  }}
+                >
+                  {/* <Link
                     to={link.url}
                     className="text-[13px] text-white text-center flex justify-center items-center gap-2 hover:scale-105 hover:font-semibold hover:text-[#d68c45] cursor-pointer transition-all duration-300"
-                  >
-                    <div className="">
-                      <link.icon className="text-[18px] text-[#d68c45]" />
-                    </div>
+                  > */}
+                  <div className={`${i === active ? "text-red-500" : "text-[#d68c45]"}`}>
+                    <link.icon className="text-[18px]" />
+                  </div>
 
-                    <h1 className="">{link.title}</h1>
-                  </Link>
+                  <h1 className={`${i === active ? "text-red-500" : "text-white"}`}>{link.title}</h1>
+                  {/* </Link> */}
                 </li>
               ))}
             </ul>
@@ -76,14 +105,20 @@ const Footer = () => {
             <ul className="mt-5 flex flex-col gap-2">
               <li className="list-none mt-2 flex items-center xs:justify-center md:justify-start gap-2 group cursor-pointer">
                 <MdEmail className="text-[16px] group-hover:text-[#d68c45]" />
-                <a href="mailto:adeelsuleman29@gmail.com" className="text-[13px] group-hover:text-[#d68c45]">
+                <a
+                  href="mailto:adeelsuleman29@gmail.com"
+                  className="text-[13px] group-hover:text-[#d68c45]"
+                >
                   adeelsuleman29@gmail.com
                 </a>
               </li>
 
               <li className="list-none mt-2 flex items-center xs:justify-center md:justify-start gap-2 group cursor-pointer">
                 <FaPhone className="text-[16px] group-hover:text-[#d68c45] transition-all transition-color duration-300" />
-                <a href="tel:+923132445695" className="text-[13px] group-hover:text-[#d68c45] transition-all transition-color duration-300">
+                <a
+                  href="tel:+923132445695"
+                  className="text-[13px] group-hover:text-[#d68c45] transition-all transition-color duration-300"
+                >
                   +92 313 2445 695
                 </a>
               </li>
@@ -170,8 +205,9 @@ const Footer = () => {
 
         <div className="xl:w-[1280px] flex justify-center items-center gap-5 mx-auto border-0 border-t border-secondary pt-5 xs:mb-16 lg:mb-0 xs:mt-8">
           <p className="text-center text-gray-200 text-[12px]">
-            Copyright © {new Date().getFullYear()} 
-            <Link to="https://github.com/AdeelSuleman"> Adeel Suleman</Link>. All rights reserved.
+            Copyright © {new Date().getFullYear()}
+            <Link to="https://github.com/AdeelSuleman"> Adeel Suleman</Link>.
+            All rights reserved.
           </p>
         </div>
       </footer>

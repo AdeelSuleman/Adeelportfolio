@@ -14,14 +14,13 @@ const MobileNav = () => {
   // ✅ URL based active logic
   useEffect(() => {
     const currentIndex = menu.findIndex(
-      (item) => item.url === location.pathname
+      (item) => item.url === location.pathname ||
+      (location.pathname.startsWith("/case-study") && item.url === "/projects")
     );
     if (currentIndex !== -1) {
       setActive(currentIndex);
     }
   }, [location.pathname]);
-
-  
 
   const menu = [
     {
@@ -77,39 +76,39 @@ const MobileNav = () => {
         />
 
         {menu.map((menu, i) => (
-            <li
-              key={i}
-              className="flex flex-col items-center pt-4 cursor-pointer"
-              onClick={() => {
-      setActive(i);
+          <li
+            key={i}
+            className="flex flex-col items-center pt-4 cursor-pointer"
+            onClick={() => {
+              setActive(i);
 
-      if (!menu.url || menu.url === "/") {
-        navigate("/", {
-          state: { scrollTo: menu.id },
-        });
-      } else {
-        navigate(menu.url);
-      }
-    }}
+              if (!menu.url || menu.url === "/") {
+                navigate("/", {
+                  state: { scrollTo: menu.id },
+                });
+              } else {
+                navigate(menu.url);
+              }
+            }}
+          >
+            <div
+              className={`xs:text-2xl sm:text-3xl duration-500 ${
+                i === active ? "xs:-mt-10 z-10 text-[#d68c45]" : "text-white"
+              }`}
             >
-              <div
-                className={`xs:text-2xl sm:text-3xl duration-500 ${
-                  i === active ? "xs:-mt-10 z-10 text-[#d68c45]" : "text-white"
-                }`}
-              >
-                <menu.icon />
-              </div>
+              <menu.icon />
+            </div>
 
-              <h1
-                className={`text-sm transition-all ${
-                  active === i
-                    ? "translate-y-4 opacity-100 text-[#d68c45] font-semibold"
-                    : "translate-y-10 opacity-0 text-white"
-                }`}
-              >
-                {menu.title}
-              </h1>
-            </li>
+            <h1
+              className={`text-sm transition-all ${
+                active === i
+                  ? "translate-y-4 opacity-100 text-[#d68c45] font-semibold"
+                  : "translate-y-10 opacity-0 text-white"
+              }`}
+            >
+              {menu.title}
+            </h1>
+          </li>
         ))}
       </ul>
     </div>

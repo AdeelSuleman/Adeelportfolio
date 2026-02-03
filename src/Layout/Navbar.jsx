@@ -3,7 +3,7 @@ import { useState, useEffect, useRef, memo } from "react";
 import Logo from "../assets/as-logo.webp";
 import menu from "../assets/menu.svg";
 import Side_bar from "./Side_Bar.jsx";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { navLinks } from "../Data/data.js";
 import { motion } from "framer-motion";
 
@@ -39,7 +39,9 @@ const menuVariant = {
 };
 
 const Navbar = () => {
-  const [active, setActive] = useState("");
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [active, setActive] = useState(0);
   const [scroll, setScroll] = useState(false);
   const [showMyModal, setShowMyModal] = useState(false);
   const scrollTimeoutRef = useRef(null);
@@ -70,13 +72,23 @@ const Navbar = () => {
     };
   }, []);
 
+  useEffect(() => {
+    const currentIndex = navLinks.findIndex(
+      (item) => item.url === location.pathname || 
+      (location.pathname.startsWith("/case-study") && item.url === "/projects")
+    );
+    if (currentIndex !== -1) {
+      setActive(currentIndex);
+    }
+  }, [location.pathname]);
+
   return (
     <nav
       className={`${styles.paddingX} w-full flex items-center py-3 fixed top-0 z-[1]
       ${scroll ? "bg-[#0b132b] z-30 transition-all duration-[2.5]" : "bg-transparent"}`}
     >
       <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
-        <Link to="/" className="flex items-center gap-2">
+        <Link to="/" className="flex items-center gap-2 focus:outline-none focus:ring-0 focus:scale-110 ">
           <motion.img
             src={Logo}
             srcSet={`${Logo}?w=50&h=50&q=75 1x, ${Logo}?w=100&h=100&q=80 2x`}
@@ -108,17 +120,34 @@ const Navbar = () => {
               variants={menuVariant}
               initial="hidden"
               animate="visible"
-              className={`${scroll ? "text-[#d68c45]" : "text-white"}
-              text-[18px] hover:text-[#d68c45] font-semibold cursor-pointer`}
+              className={`text-[18px] hover:text-[#d68c45] font-semibold cursor-pointer ${
+                active === index
+                  ? "text-red-600 border-0 border-b-2 border-red-600 pb-1"
+                  : scroll
+                  ? "text-[#d68c45]"
+                  : "text-white"
+              }`}
               onClick={() => {
-                setActive(items.title);
-                const section = document.getElementById(items.id);
-                if (section) {
-                  section.scrollIntoView({ behavior: "smooth" });
+                setActive(index);
+
+                // Same page scroll
+                if (!items.url || items.url === "/") {
+                  const section = document.getElementById(items.id);
+                  if (section) {
+                    section.scrollIntoView({ behavior: "smooth" });
+                  } else {
+                    navigate("/", {
+                      state: { scrollTo: items.id },
+                    });
+                  }
+                }
+                // Other route
+                else {
+                  navigate(items.url);
                 }
               }}
             >
-              <Link to={items.url}>{items.title}</Link>
+              <Link to={items.url} className="focus:outline-none focus:ring-0 focus:text-red-600">{items.title}</Link>
             </motion.li>
           ))}
         </ul>

@@ -15,8 +15,6 @@ const ROTATION_RANGE = 32.5;
 const HALF = ROTATION_RANGE / 2;
 
 const Cart = ({ index, project }) => {
-  const [isImageOpen, setIsImageOpen] = useState(false);
-  const [zoom, setZoom] = useState(1);
   const ref = useRef(null);
   const bounds = useRef(null);
 
@@ -60,32 +58,6 @@ const Cart = ({ index, project }) => {
     y.set(0);
   }, [x, y]);
 
-  const handleOpenImage = useCallback(() => {
-    if (!project?.P_Banner) return;
-    setZoom(1);
-    setIsImageOpen(true);
-  }, [project?.P_Banner]);
-
-  const handleCloseImage = useCallback(() => {
-    setIsImageOpen(false);
-  }, []);
-
-  const handleZoomIn = useCallback(() => {
-    setZoom((prev) => Math.min(prev + 0.25, 3));
-  }, []);
-
-  const handleZoomOut = useCallback(() => {
-    setZoom((prev) => Math.max(prev - 0.25, 0.5));
-  }, []);
-
-  const handleWheelZoom = useCallback((e) => {
-    e.preventDefault();
-    setZoom((prev) => {
-      const next = e.deltaY < 0 ? prev + 0.2 : prev - 0.2;
-      return Math.min(Math.max(next, 0.5), 3);
-    });
-  }, []);
-
   return (
     <section>
       {/* Show card ONLY if project has at least a name or banner OR description (prevent empty card) */}
@@ -109,11 +81,7 @@ const Cart = ({ index, project }) => {
           >
             <div className="relative w-full h-auto outline-none border-none">
               {project.P_Banner ? (
-                <button
-                  type="button"
-                  onClick={handleOpenImage}
-                  className="w-full outline-none border-none focus:outline-none focus:ring-0"
-                >
+                <div className="w-full outline-none border-none focus:outline-none focus:ring-0">
                   <img
                     src={project.P_Banner}
                     alt={project.P_Name}
@@ -124,7 +92,7 @@ const Cart = ({ index, project }) => {
                     lg:h-[120px] 
                     xl:h-[160px]"
                   />
-                </button>
+                </div>
               ) : null}
 
               {/* Github Link */}
@@ -171,7 +139,7 @@ const Cart = ({ index, project }) => {
               {/* Button 1  */}
               {project.P_LiveDemo_URL && (
                 <a href={project.P_LiveDemo_URL} target="_blank" rel="noopener noreferrer">
-                  <button className="px-3 py-2 flex justify-between items-center gap-2 xs:text-[10px] md:text-[10px] xl:text-[12px] text-white bg-[#b17339] rounded-xl focus:outline-none focus:ring-0">
+                  <button className="px-3 py-2 flex justify-between items-center gap-2 xs:text-[10px] md:text-[10px] xl:text-[12px] text-white bg-[#b17339] rounded-xl transition hover:bg-[#a45f23] focus:outline-none focus:ring-0">
                     <span className="">Live Preview</span>
                     <FaArrowUpRightFromSquare />
                   </button>
@@ -194,67 +162,6 @@ const Cart = ({ index, project }) => {
           </div>
         </motion.div>
       ) : null}
-
-      {/* Image zoom modal */}
-      {isImageOpen && project?.P_Banner && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm"
-          onClick={handleCloseImage}
-        >
-          <div
-            className="relative max-w-6xl w-full max-h-[80vh] mx-4 bg-[#0b132b] rounded-2xl border border-gray-700 shadow-2xl overflow-hidden flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between px-4 py-2 border-b border-gray-700 bg-gray-900/80">
-              <span className="text-sm text-white line-clamp-1">
-                {project.P_Name || "Project preview"}
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleZoomOut}
-                  className="px-2 py-1 text-xs rounded-md bg-gray-800 text-white hover:bg-gray-700"
-                >
-                  −
-                </button>
-                <span className="text-xs text-gray-300 w-12 text-center">
-                  {(zoom * 100).toFixed(0)}%
-                </span>
-                <button
-                  type="button"
-                  onClick={handleZoomIn}
-                  className="px-2 py-1 text-xs rounded-md bg-gray-800 text-white hover:bg-gray-700"
-                >
-                  +
-                </button>
-                <button
-                  type="button"
-                  onClick={handleCloseImage}
-                  className="ml-2 px-2 py-1 text-xs rounded-md bg-red-600 text-white hover:bg-red-500"
-                >
-                  Close
-                </button>
-              </div>
-            </div>
-
-            <div
-              className="flex-1 overflow-auto bg-black flex items-center justify-center"
-              onWheel={handleWheelZoom}
-            >
-              <img
-                src={project.P_Banner}
-                alt={project.P_Name}
-                className="max-w-none"
-                style={{
-                  transform: `scale(${zoom})`,
-                  transformOrigin: "center center",
-                  transition: "transform 0.15s ease-out",
-                }}
-              />
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 };

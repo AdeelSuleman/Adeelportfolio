@@ -9,10 +9,10 @@ import MobileNav from "./MobileNav";
 // ✅ Lazy load pages - only loaded when needed
 const Home = lazy(() => import("../Pages/Home"));
 const Portfolio = lazy(() => import("../Pages/PorfolioPage/Portfolio"));
-// const CaseStudy = lazy(() => import("../Pages/Case_Study_Page/CaseStudy"));
+const CaseStudy = lazy(() => import("../Pages/Case_Study_Page/CaseStudy"));
 
 const AppLayout = () => {
-  // const { pathname } = useLocation();
+  const { pathname } = useLocation();
   const location = useLocation();
 
   return (
@@ -21,10 +21,10 @@ const AppLayout = () => {
       <Navbar />
       
       {/* ✅ Lazy load pages with Suspense - no UI change */}
-      <Suspense fallback={null}>
+      <Suspense fallback={<div className="text-center text-white py-20">Loading...</div>}>
         {location.pathname === "/" && <Home />}
         {location.pathname === "/projects" && <Portfolio /> }
-        {/* {location.pathname.startsWith("/case-study") && <CaseStudy/>} */}
+        {location.pathname.startsWith("/case-study") && <CaseStudy/>}
       </Suspense>
       
       <Footer/>
@@ -33,5 +33,4 @@ const AppLayout = () => {
     </main>
   );
 };
-
 export default memo(AppLayout);
