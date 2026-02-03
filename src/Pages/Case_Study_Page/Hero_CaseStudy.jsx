@@ -24,7 +24,7 @@ const Hero_CaseStudy = ({ project }) => {
       )}
 
       {project.P_Banner && (
-        <div className="relative">
+        <div className="relative mt-5">
           <picture className="">
             <source srcSet={project.P_Banner} type="image/webp" />
             <img
@@ -37,7 +37,7 @@ const Hero_CaseStudy = ({ project }) => {
         </div>
       )}
 
-      <div className="grid xs:grid-cols-1 md:grid-cols-2 mt-10 gap-10">
+      <div className="grid xs:grid-cols-1 md:grid-cols-2 xs:mt-5 md:mt-10 gap-10">
         {/* Left Side Box */}
         <div className="">
           {project.P_Description && (
