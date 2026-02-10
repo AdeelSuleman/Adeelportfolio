@@ -5,7 +5,7 @@ import { memo, useMemo, useRef } from "react";
 import * as THREE from "three";
 
 const Cylinder = memo(function Cylinder() {
-  const texture = useTexture("./ShowCase3.png");
+  const texture = useTexture("./ShowCase.png");
   const meshRef = useRef();
   const targetRotation = useRef(0);
   const { viewport } = useThree();

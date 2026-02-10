@@ -95,7 +95,7 @@ const About = () => {
         </div>
 
         {/* Right Side */}
-        <div className="xs:order-1 md:order-2">
+        <div className="xs:order-1 md:order-2 relative">
           <div className="md:hidden">
             <p className="bg-[#0B0D19] text-[#dfd9ff] px-4 py-2 mb-2 rounded-full inline-block w-fit border border-[#D68C45]">
               About Me
@@ -141,7 +141,9 @@ const About = () => {
                 decoding="async"
                 className="relative w-96 object-contain"
               />
+
             </motion.picture>
+              <div className="absolute inset-0 " />
           </div>
         </div>
       </section>
@@ -176,6 +178,8 @@ const About = () => {
         text="Contact me"
         ids="contact"
         aria-label="Contact Adeel Suleman"
+        color1="#bf2929" 
+        color2="#4d0909"
       />
 
       {/* Services */}

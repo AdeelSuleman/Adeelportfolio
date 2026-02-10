@@ -69,29 +69,27 @@ const Cart = ({ index, project }) => {
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           style={{ transformStyle: "preserve-3d", transform }}
-          className="relative bg-gray-500 shadow-xl rounded-2xl w-full
-            xs:h-[350px] sm:h-[450px] md:h-[350px] lg:h-[320px] xl:h-[370px]"
+          className={`relative bg-gray-500 shadow-xl rounded-2xl w-full`}
         >
           <div
-            style={{
-              transform: "translateZ(75px)",
-              transformStyle: "preserve-3d",
-            }}
-            className="absolute top-0 inset-0 rounded-2xl overflow-hidden bg-[#0b132b] p-3"
-          >
+  style={{ transform: "translateZ(75px)" }}
+  className="relative rounded-2xl overflow-hidden bg-[#0b132b] p-3 flex flex-col"
+>
             <div className="relative w-full h-auto outline-none border-none">
               {project.P_Banner ? (
-                <div className="w-full outline-none border-none focus:outline-none focus:ring-0">
+                <div className="w-full relative outline-none border-none focus:outline-none focus:ring-0">
                   <img
                     src={project.P_Banner}
                     alt={project.P_Name}
                     loading="lazy"
                     decoding="async"
-                    className="w-full rounded-t-xl object-cover outline-none border-none 
+                    className="w-full rounded-t-xl object-cover object-center outline-none border-none
                     md:h-[140px]
                     lg:h-[120px] 
-                    xl:h-[160px]"
+                    xl:h-[180px]"
                   />
+
+                  <div className="absolute inset-0 w-full h-full bg-black/10"></div>
                 </div>
               ) : null}
 
@@ -139,7 +137,10 @@ const Cart = ({ index, project }) => {
               {/* Button 1  */}
               {project.P_LiveDemo_URL && (
                 <a href={project.P_LiveDemo_URL} target="_blank" rel="noopener noreferrer">
-                  <button className="px-3 py-2 flex justify-between items-center gap-2 xs:text-[10px] md:text-[10px] xl:text-[12px] text-white bg-[#b17339] rounded-xl transition hover:bg-[#a45f23] focus:outline-none focus:ring-0">
+                  <button 
+                    className="px-3 py-2 flex justify-between items-center gap-2 
+                        xs:text-[10px] md:text-[10px] xl:text-[12px] text-white bg-gradient-to-tr from-[#D68C45] to-[#4c2e12] rounded-xl transition 
+                        hover:bg-[#a45f23] focus:outline-none focus:ring-0">
                     <span className="">Live Preview</span>
                     <FaArrowUpRightFromSquare />
                   </button>
@@ -150,7 +151,9 @@ const Cart = ({ index, project }) => {
               {project.P_ID && (
                 <Link to={`/case-study/${project.P_ID}`}>
                   <button
-                    className="px-3 py-2 flex justify-between items-center gap-2 xs:text-[10px] md:text-[10px] xl:text-[12px] text-white bg-[#a72227] rounded-xl focus:outline-none focus:ring-0"
+                    className="px-3 py-2 flex justify-between items-center gap-2 
+                        xs:text-[10px] md:text-[10px] xl:text-[12px] text-white bg-gradient-to-tr from-[#bf2929] to-[#4d0909] rounded-xl 
+                        focus:outline-none focus:ring-0"
                     type="button"
                   >
                     <span className="">Read Case Study</span>

@@ -98,9 +98,9 @@ const Hero = () => {
             interfaces and web applications
           </motion.p>
 
-          <Button text="Explore Our Projects" link="/projects" />
+          <Button text="Explore Our Projects" link="/projects" hoverText="#292929" color1="#D68C45" color2="#4c2e12" />
           <br />
-          <Button text="Contact" ids="contact" />
+          <Button text="Contact" ids="contact" color1="#bf2929" color2="#4d0909" />
         </div>
       </div>
 

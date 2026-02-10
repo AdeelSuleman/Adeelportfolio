@@ -97,6 +97,7 @@ export const ProjectsCategory = [
   "Custom Code",
   "Go High Level",
   "Word Press",
+  "Square Space",
 ];
 
 // Projects

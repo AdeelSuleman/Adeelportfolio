@@ -85,11 +85,11 @@ const Footer = () => {
                     to={link.url}
                     className="text-[13px] text-white text-center flex justify-center items-center gap-2 hover:scale-105 hover:font-semibold hover:text-[#d68c45] cursor-pointer transition-all duration-300"
                   > */}
-                  <div className={`${i === active ? "text-red-500" : "text-[#d68c45]"}`}>
+                  <div className={`${i === active ? "text-[#d68c45] scale-105" : "text-[#d68c45]"}`}>
                     <link.icon className="text-[18px]" />
                   </div>
 
-                  <h1 className={`${i === active ? "text-red-500" : "text-white"}`}>{link.title}</h1>
+                  <h1 className={`${i === active ? "text-[#d68c45] font-bold scale-105" : "text-white"}`}>{link.title}</h1>
                   {/* </Link> */}
                 </li>
               ))}

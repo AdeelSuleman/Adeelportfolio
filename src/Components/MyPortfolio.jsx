@@ -13,7 +13,7 @@ const MyPortfolio = () => {
       aria-labelledby="portfolio-heading"
       className="lg:flex justify-center items-center relative"
     >
-      {/* Left Side (Image) */}
+      {/* Right Side (Image) */}
       <div
         className="w-full z-0 relative rounded-xl overflow-hidden
           xs:order-1
@@ -32,10 +32,10 @@ const MyPortfolio = () => {
           className="w-full h-full rounded-xl"
           />
         </picture>
-        
+        <div className="absolute inset-0 " />
       </div>
 
-      {/* Right Side (Content) */}
+      {/* Left Side (Content) */}
       <div
         className="bg-[#0b132b] p-5 -mt-0 z-50 relative mx-auto rounded-xl
           xs:w-[95%] xs:-mt-20 xs:order-2
@@ -66,6 +66,9 @@ const MyPortfolio = () => {
           text="Explore Our Projects"
           link="/projects"
           aria-label="Explore Adeel Suleman portfolio projects"
+          hoverText="#292929" 
+          color1="#D68C45" 
+          color2="#4c2e12"
         />
       </div>
     </section>

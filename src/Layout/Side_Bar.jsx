@@ -81,7 +81,7 @@ const Side_bar = ({ onClose, visible }) => {
   return (
     <nav
       ref={navRef}
-      className="fixed inset-0 ml-auto py-6 px-5 h-[100vh] 
+      className="fixed inset-0 ml-auto py-6 px-5 h-[100vh] z-10
       lg:hidden text-black bg-[#0b132b] overflow-hidden"
       aria-label="Sidebar Navigation"
     >

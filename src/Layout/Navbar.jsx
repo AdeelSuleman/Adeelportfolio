@@ -84,8 +84,8 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`${styles.paddingX} w-full flex items-center py-3 fixed top-0 z-[1]
-      ${scroll ? "bg-[#0b132b] z-30 transition-all duration-[2.5]" : "bg-transparent"}`}
+      className={`${styles.paddingX} w-full flex items-center py-3 lg:fixed lg:top-0 z-[1]
+      ${scroll ? "bg-[#0b132b] z-30 transition-all duration-[2.5]" : "xs:bg-[#0b132b] lg:bg-transparent"}`}
     >
       <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
         <Link to="/" className="flex items-center gap-2 focus:outline-none focus:ring-0 focus:scale-110 ">
@@ -122,9 +122,9 @@ const Navbar = () => {
               animate="visible"
               className={`text-[18px] hover:text-[#d68c45] font-semibold cursor-pointer ${
                 active === index
-                  ? "text-red-600 border-0 border-b-2 border-red-600 pb-1"
+                  ? "text-[#d68c45] border-0 border-b-2 border-[#d68c45] pb-1"
                   : scroll
-                  ? "text-[#d68c45]"
+                  ? "text-white"
                   : "text-white"
               }`}
               onClick={() => {
@@ -147,7 +147,7 @@ const Navbar = () => {
                 }
               }}
             >
-              <Link to={items.url} className="focus:outline-none focus:ring-0 focus:text-red-600">{items.title}</Link>
+              <Link to={items.url} className="focus:outline-none focus:ring-0 focus:text-[#d68c45]">{items.title}</Link>
             </motion.li>
           ))}
         </ul>

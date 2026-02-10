@@ -62,31 +62,39 @@ const Hero_CaseStudy = ({ project }) => {
           </ul>
 
           <ul className="flex flex-wrap gap-4 mt-6">
-            <li className="flex items-center justify-start gap-2">
-              <h1 className="text-[16px] text-white">
-                <strong className="">Project Type:</strong>
-              </h1>
-              <p className="text-gray-400">{project.projectType}</p>
-            </li>
+            {/* Project Type */}
+            {project.projectType && (
+              <li className="flex items-center justify-start gap-2">
+                <h1 className="text-[16px] text-white">
+                  <strong className="">Project Type:</strong>
+                </h1>
+                <p className="text-gray-400">{project.projectType}</p>
+              </li>
+            )}
 
-            <li className="flex items-center justify-start gap-2 ">
-              <h1 className="text-[16px] text-gray-300">
-                <strong className="text-white">Status:</strong>
-              </h1>
-              <p className="text-green-500">{project.projectStatus}</p>
-            </li>
+            {/* Project Status  */}
+            {project.projectStatus && (
+              <li className="flex items-center justify-start gap-2 ">
+                <h1 className="text-[16px] text-gray-300">
+                  <strong className="text-white">Status:</strong>
+                </h1>
+                <p className="text-green-500">{project.projectStatus}</p>
+              </li>
+            )}
 
-            <li className="flex items-center justify-start gap-2">
-              <h1 className="text-[16px] text-gray-300">
-                <strong className="text-white">Duration:</strong>
-              </h1>
-              <p className="text-gray-400">{project.projectDuration}</p>
-            </li>
+            {/* Project Duration */}
+            {project.projectDuration && (
+              <li className="flex items-center justify-start gap-2">
+                <h1 className="text-[16px] text-gray-300">
+                  <strong className="text-white">Duration:</strong>
+                </h1>
+                <p className="text-gray-400">{project.projectDuration}</p>
+              </li>
+            )}
           </ul>
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
-
-               {/* Button 1  */}
+            {/* Button 1  */}
             {project.P_LiveDemo_URL && (
               <a
                 href={project.P_LiveDemo_URL}
@@ -94,9 +102,11 @@ const Hero_CaseStudy = ({ project }) => {
                 rel="noopener noreferrer"
                 className="focus:outline-none focus:ring focus:ring-red-600 rounded-xl"
               >
-                <button className="px-6 py-2 flex justify-between items-center gap-2 
+                <button
+                  className="px-6 py-2 flex justify-between items-center gap-2 
                         text-md text-white bg-[#b17339] rounded-xl transition 
-                        hover:bg-[#a66830] focus:outline-none focus:ring-0">
+                        hover:bg-[#a66830] focus:outline-none focus:ring-0"
+                >
                   <span className="">Live Preview</span>
                   <FaArrowUpRightFromSquare />
                 </button>
@@ -104,19 +114,21 @@ const Hero_CaseStudy = ({ project }) => {
             )}
 
             {/* Button 2  */}
-              {project.P_ID && (
-                <a 
-                    href={`/case-study/${project.P_ID}`}
-                    className="focus:outline-none focus:ring focus:ring-red-600 rounded-xl">
-                  <button className="px-6 py-2 flex justify-between items-center gap-2 
+            {project.P_ID && (
+              <a
+                href={`/case-study/${project.P_ID}`}
+                className="focus:outline-none focus:ring focus:ring-red-600 rounded-xl"
+              >
+                <button
+                  className="px-6 py-2 flex justify-between items-center gap-2 
                         text-md text-white bg-gray-700 rounded-xl transition 
-                        hover:bg-gray-600 focus:outline-none focus:ring-0">
+                        hover:bg-gray-600 focus:outline-none focus:ring-0"
+                >
                   <FaGithub />
                   <span className="">Source Code</span>
                 </button>
-                </a>
-              )}
-              
+              </a>
+            )}
           </div>
         </div>
 
