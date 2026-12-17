@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect } from "react";
 
 const Loader = () => {
@@ -10,7 +12,6 @@ const Loader = () => {
         return prev + Math.random() * 30;
       });
     }, 500);
-
     return () => clearInterval(interval);
   }, []);
 
@@ -26,15 +27,8 @@ const Loader = () => {
         backgroundColor: "#0B0D19",
       }}
     >
-      <span className='canvas-loader'></span>
-      <p
-        style={{
-          fontSize: 14,
-          color: "#F1F1F1",
-          fontWeight: 800,
-          marginTop: 40,
-        }}
-      >
+      <span className="canvas-loader"></span>
+      <p style={{ fontSize: 14, color: "#F1F1F1", fontWeight: 800, marginTop: 40 }}>
         {Math.min(Math.floor(progress), 100).toFixed(0)}%
       </p>
     </div>

@@ -1,0 +1,427 @@
+[
+  {
+    "P_ID": "techaventus",
+    "P_Name": "TechAventus",
+    "P_Banner": "https://i.ibb.co/V0HKnN59/Tech-Aventus2.webp",
+    "P_Description": "At Tech Aventus, we create intelligent CRM workflows, campaigns, and websites that automatically attract, engage, and convert clients.",
+    "P_Category": "React Js",
+    "P_Technologies": [
+      { "P_Tech_Label": "React Js",     "P_Tech_Color": "#61DBFB" },
+      { "P_Tech_Label": "Tailwind CSS", "P_Tech_Color": "#36B6F2" },
+      { "P_Tech_Label": "GSAP",         "P_Tech_Color": "#86C03E" }
+    ],
+    "featured": true,
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "1 Month",
+    "P_SourceCode_URL": "https://github.com/AdeelSuleman/Tech-Aventus-Website.git",
+    "P_LiveDemo_URL": "https://tech-aventus-website.vercel.app/"
+  },
+  {
+    "P_ID": "kks-ecomerce",
+    "P_Name": "KKS E-Commerce",
+    "P_Banner": "https://i.ibb.co/0jvx7pLS/KKS-E-Commerce.webp",
+    "P_Description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus sit amet nibh ligula. Aenean sed laoreet elit. Donec ac nulla vel diam porta mollis eu at mauris. Suspendisse ante sapien, vestibulum nec.",
+    "P_Category": "React Js",
+    "P_Technologies": [
+      { "P_Tech_Label": "React Js",     "P_Tech_Color": "#61DBFB" },
+      { "P_Tech_Label": "Tailwind CSS", "P_Tech_Color": "#36B6F2" },
+      { "P_Tech_Label": "GSAP",         "P_Tech_Color": "#86C03E" }
+    ],
+    "featured": true,
+    "projectType": "Web Development",
+    "projectStatus": "On Progress",
+    "projectDuration": "",
+    "P_SourceCode_URL": "https://github.com/AdeelSuleman/KKS-Ecommerce.git",
+    "P_LiveDemo_URL": "https://kks-test.vercel.app/"
+  },
+  {
+    "P_ID": "portfoliowealth",
+    "P_Name": "Portfolio Wealth",
+    "P_Banner": "https://i.ibb.co/wN7xWgCv/Portfolio-Wealth.webp",
+    "P_Description": "We find ourselves in a time of financial upheaval - soaring living costs, unaffordable housing, rising debt, and a rapidly changing financial playing field.",
+    "P_Category": "Word Press",
+    "P_Technologies": [
+      { "P_Tech_Label": "wordpress", "P_Tech_Color": "#21759b" },
+      { "P_Tech_Label": "Elementor", "P_Tech_Color": "#FAE4FA" }
+    ],
+    "featured": true,
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "2 Weeks",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://www.portfoliowealth.com/"
+  },
+  {
+    "P_ID": "annus-portfolio",
+    "P_Name": "Annus Portfolio",
+    "P_Banner": "https://i.ibb.co/PZ9xKqGk/Annus-Portfolio.webp",
+    "P_Description": "I specialize in crafting cutting-edge, high-performance websites that combine modern design aesthetics with seamless functionality. Every project I deliver is optimized for speed, user experience, and conversion.",
+    "P_Category": "React Js",
+    "P_Technologies": [
+      { "P_Tech_Label": "React JS",     "P_Tech_Color": "#61DBFB" },
+      { "P_Tech_Label": "Tailwind CSS", "P_Tech_Color": "#36B6F2" },
+      { "P_Tech_Label": "GSAP",         "P_Tech_Color": "#86C03E" }
+    ],
+    "featured": true,
+    "projectType": "Web Development",
+    "projectStatus": "On Progress",
+    "projectDuration": "2 Weeks",
+    "P_SourceCode_URL": "https://github.com/AdeelSuleman/Annus-Portfolio-repo.git",
+    "P_LiveDemo_URL": "https://annusirfan.vercel.app/"
+  },
+  {
+    "P_ID": "lux-sofa",
+    "P_Name": "Lux Sofa",
+    "P_Banner": "https://i.ibb.co/zH67gWyz/Sofas.webp",
+    "P_Description": "We make laid-back furniture for people to really kick off their shoes and lead happier, more relaxed lives. We're champions of serious quality and good old-fashioned craftsmanship.",
+    "P_Category": "Custom Code",
+    "P_Technologies": [
+      { "P_Tech_Label": "HTML",       "P_Tech_Color": "#E34C26" },
+      { "P_Tech_Label": "CSS",        "P_Tech_Color": "#2965f1" },
+      { "P_Tech_Label": "JavaScript", "P_Tech_Color": "#fdc400" },
+      { "P_Tech_Label": "GSAP",       "P_Tech_Color": "#86C03E" }
+    ],
+    "featured": true,
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "1 Days",
+    "P_SourceCode_URL": "https://github.com/AdeelSuleman/Lux-Sofa.git",
+    "P_LiveDemo_URL": "https://lux-sofa.vercel.app/"
+  },
+  {
+    "P_ID": "lyfe-pharmacy",
+    "P_Name": "Lyfe Pharmacy",
+    "P_Banner": "https://i.ibb.co/wh8TPybk/Lyfe-Pharmacy-Mockup.webp",
+    "P_Gallery": [
+      "https://i.ibb.co/wh8TPybk/Lyfe-Pharmacy-Mockup.webp"
+    ],
+    "P_Description": "Launched in February 2021, LYFE Pharmacy is a community-centered retail pharmacy located in Dhoraji, Karachi, Pakistan. We are dedicated to providing reliable, high-quality healthcare products and services — both in-store and through online delivery — to serve you better, wherever you are.",
+    "P_Category": "React Js",
+    "P_Technologies": [
+      { "P_Tech_Label": "React JS",       "P_Tech_Color": "#61DBFB" },
+      { "P_Tech_Label": "Tailwind CSS",   "P_Tech_Color": "#36B6F2" },
+      { "P_Tech_Label": "ASP.NET",        "P_Tech_Color": "#b5a0ff" },
+      { "P_Tech_Label": "Redux Tool Kit", "P_Tech_Color": "#b5a0ff" }
+    ],
+    "featured": true,
+    "projectType": "Web Application",
+    "projectStatus": "Completed",
+    "projectDuration": "1.5 Month",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://lyfe.com.pk/"
+  },
+  {
+    "P_ID": "the-partt-project",
+    "P_Name": "The Partt Project",
+    "P_Banner": "https://i.ibb.co/dJmFXvrJ/The-Partt-Project.webp",
+    "P_Description": "Expert consulting and comprehensive courses designed to equip dental providers with advanced skills and knowledge for exceptional patient care.",
+    "P_Category": "Go High Level",
+    "P_Technologies": [
+      { "P_Tech_Label": "Go High Level", "P_Tech_Color": "#4acf27" },
+      { "P_Tech_Label": "CRM",           "P_Tech_Color": "#fdc400" },
+      { "P_Tech_Label": "Automations",   "P_Tech_Color": "#D3D3D3" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "3 Days",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://app.gohighlevel.com/v2/preview/VlyQJ9CSlfsyozal1RWn"
+  },
+  {
+    "P_ID": "etimad-groceries",
+    "P_Name": "Etimad Online Groceries",
+    "P_Banner": "https://i.ibb.co/Kc2hx7W9/etimad.webp",
+    "P_Description": "Etimad Online Groceries, an innovative retail concept store, marks a unique milestone in the growing retail landscape of Karachi.",
+    "P_Category": "React Js",
+    "P_Technologies": [
+      { "P_Tech_Label": "React JS",       "P_Tech_Color": "#61DBFB" },
+      { "P_Tech_Label": "Tailwind CSS",   "P_Tech_Color": "#36B6F2" },
+      { "P_Tech_Label": "ASP.NET",        "P_Tech_Color": "#b5a0ff" },
+      { "P_Tech_Label": "Redux Tool Kit", "P_Tech_Color": "#b5a0ff" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "1 Month",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://etimadonline.com.pk/"
+  },
+  {
+    "P_ID": "cyber-fiction",
+    "P_Name": "Cyber Fiction",
+    "P_Banner": "https://i.ibb.co/Kxsypq1f/Cyber-Fiction-Mockup.webp",
+    "P_Description": "Cyberfiction — have fun, let's have fun together! Let's just throw away age, gender, region, status etc. Don't compete, don't fight, cooperate and share with each other and enjoy it together!",
+    "P_Category": "Custom Code",
+    "P_Technologies": [
+      { "P_Tech_Label": "HTML",       "P_Tech_Color": "#E34C26" },
+      { "P_Tech_Label": "CSS",        "P_Tech_Color": "#2965f1" },
+      { "P_Tech_Label": "JavaScript", "P_Tech_Color": "#fdc400" },
+      { "P_Tech_Label": "GSAP",       "P_Tech_Color": "#86C03E" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "2 Weeks",
+    "P_SourceCode_URL": "https://github.com/AdeelSuleman/Cyber-Fiction.git",
+    "P_LiveDemo_URL": "https://cyber-fiction-gamma.vercel.app/"
+  },
+  {
+    "P_ID": "solji-nutrition",
+    "P_Name": "Solji Nutrition",
+    "P_Banner": "https://i.ibb.co/kLVFkGx/Solji-Nutrition.webp",
+    "P_Description": "Working with Viktoria and Solji Nutrition has been a life-changing experience. With going through menopause, life stresses and always being in a position of taking care of others I had been neglecting myself.",
+    "P_Category": "Square Space",
+    "P_Technologies": [
+      { "P_Tech_Label": "Square Space", "P_Tech_Color": "#4acf27" },
+      { "P_Tech_Label": "CSS",          "P_Tech_Color": "#2965f1" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "2 Weeks",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://www.soljinutrition.com/"
+  },
+  {
+    "P_ID": "adventure-retreats",
+    "P_Name": "Adventure Retreats",
+    "P_Banner": "https://i.ibb.co/sxNMp2P/Adventure-Retreats.webp",
+    "P_Description": "At Adventure Retreats, each month offers a new experience. Our Adventurers find themselves enjoying everything from relaxing to water skiing, to even hiking our native Camelback Mountain.",
+    "P_Category": "Go High Level",
+    "P_Technologies": [
+      { "P_Tech_Label": "Go High Level", "P_Tech_Color": "#4acf27" },
+      { "P_Tech_Label": "CRM",           "P_Tech_Color": "#fdc400" },
+      { "P_Tech_Label": "CSS",           "P_Tech_Color": "#2965f1" },
+      { "P_Tech_Label": "Automations",   "P_Tech_Color": "#D3D3D3" },
+      { "P_Tech_Label": "JavaScript",    "P_Tech_Color": "#fdc400" },
+      { "P_Tech_Label": "Tailwind CSS",  "P_Tech_Color": "#36B6F2" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "4 Days",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://app.gohighlevel.com/v2/preview/q5oatVjOd9oTxrWGcQM1?notrack=true"
+  },
+  {
+    "P_ID": "follow-your-passion-media",
+    "P_Name": "Follow Your Passion Media",
+    "P_Banner": "https://i.ibb.co/Xr3HH3PF/FYP.webp",
+    "P_Description": "Inspiring High Performing Entrepreneurs and business owners to create businesses that embody freedom and leave an impact through the products, services and programs they deliver.",
+    "P_Category": "Word Press",
+    "P_Technologies": [
+      { "P_Tech_Label": "wordpress", "P_Tech_Color": "#21759b" },
+      { "P_Tech_Label": "Elementor", "P_Tech_Color": "#FAE4FA" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "8 Days",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://www.followyourpassionmedia.com/"
+  },
+  {
+    "P_ID": "dr-mikes",
+    "P_Name": "Dr Mike's",
+    "P_Banner": "https://i.ibb.co/zhmZVCh9/Dr-Mike.webp",
+    "P_Description": "Expert chiropractic care in Los Angeles. Dr. Mike combines advanced techniques with personalized treatment to help you achieve optimal health and wellness.",
+    "P_Category": "Go High Level",
+    "P_Technologies": [
+      { "P_Tech_Label": "Go High Level", "P_Tech_Color": "#4acf27" },
+      { "P_Tech_Label": "CRM",           "P_Tech_Color": "#fdc400" },
+      { "P_Tech_Label": "Automations",   "P_Tech_Color": "#D3D3D3" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "3 Days",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://app.leadcare.dk/v2/preview/cKXoYcrDE9iM9z4N00vF"
+  },
+  {
+    "P_ID": "e2winc",
+    "P_Name": "E2Winc",
+    "P_Banner": "https://i.ibb.co/C3hVG0Qf/E2Winc.webp",
+    "P_Description": "System Automation & Virtual Expert Services. Unlock the full potential of your business with Go High Level, a state-of-the-art CRM solution, conversational AI solutions, and a diverse range of virtual staffing services.",
+    "P_Category": "Go High Level",
+    "P_Technologies": [
+      { "P_Tech_Label": "Go High Level", "P_Tech_Color": "#4acf27" },
+      { "P_Tech_Label": "CRM",           "P_Tech_Color": "#fdc400" },
+      { "P_Tech_Label": "Automations",   "P_Tech_Color": "#D3D3D3" },
+      { "P_Tech_Label": "CSS",           "P_Tech_Color": "#2965f1" },
+      { "P_Tech_Label": "JavaScript",    "P_Tech_Color": "#fdc400" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "3 weeks",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://app.leadcare.dk/v2/preview/D0pKVqAlATkRPWgVYIRy"
+  },
+  {
+    "P_ID": "follow-your-passion-studios",
+    "P_Name": "Follow Your Passion Studios",
+    "P_Banner": "https://i.ibb.co/kgcgZb6Z/FYP-Studios-Mockup.webp",
+    "P_Description": "A Content Studio Built for Results. At Follow Your Passion Media, we help coaches, consultants, and creators turn ideas into high-quality content that actually moves their business forward.",
+    "P_Category": "Word Press",
+    "P_Technologies": [
+      { "P_Tech_Label": "wordpress", "P_Tech_Color": "#21759b" },
+      { "P_Tech_Label": "Elementor", "P_Tech_Color": "#FAE4FA" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "4 Days",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://fypstudios.com/"
+  },
+  {
+    "P_ID": "live-well-with-ness",
+    "P_Name": "Live Well with Ness",
+    "P_Banner": "https://i.ibb.co/XxV6NQK0/live-Well.webp",
+    "P_Description": "Is Perimenopause Messing With Your Quality of Life. How Gut Health And Hormones Are Connected And What You Can Do About It Now.",
+    "P_Category": "Go High Level",
+    "P_Technologies": [
+      { "P_Tech_Label": "Go High Level", "P_Tech_Color": "#4acf27" },
+      { "P_Tech_Label": "CRM",           "P_Tech_Color": "#fdc400" },
+      { "P_Tech_Label": "Automations",   "P_Tech_Color": "#D3D3D3" },
+      { "P_Tech_Label": "CSS",           "P_Tech_Color": "#2965f1" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "2 weeks",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://app.leadcare.dk/v2/preview/PA0YEwzYwyYGI2vsBKXR"
+  },
+  {
+    "P_ID": "juniper-nutrition",
+    "P_Name": "Juniper Nutrition",
+    "P_Banner": "https://i.ibb.co/HLsbyMtg/juniper.webp",
+    "P_Description": "Your genetics hold the key to perfect nutrition. Get the answers you need with a nutrition program tailored to your genetics.",
+    "P_Category": "Square Space",
+    "P_Technologies": [
+      { "P_Tech_Label": "Square Space", "P_Tech_Color": "#4acf27" },
+      { "P_Tech_Label": "CSS",          "P_Tech_Color": "#2965f1" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "2 Weeks",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://www.jnutrition.ca/"
+  },
+  {
+    "P_ID": "inner-reverie-wellness",
+    "P_Name": "Inner Reverie Wellness",
+    "P_Banner": "https://i.ibb.co/23Yy7cBn/inner.webp",
+    "P_Description": "Every tutoring session is anonymous and takes place in a secure online classroom. Our tutors undergo comprehensive screenings, including background checks, and are monitored for quality control.",
+    "P_Category": "Go High Level",
+    "P_Technologies": [
+      { "P_Tech_Label": "Go High Level", "P_Tech_Color": "#4acf27" },
+      { "P_Tech_Label": "CRM",           "P_Tech_Color": "#fdc400" },
+      { "P_Tech_Label": "CSS",           "P_Tech_Color": "#2965f1" },
+      { "P_Tech_Label": "Automations",   "P_Tech_Color": "#D3D3D3" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "2 weeks",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://app.leadcare.dk/v2/preview/PA0YEwzYwyYGI2vsBKXR"
+  },
+  {
+    "P_ID": "lady-law-shield",
+    "P_Name": "Lady Law Shield",
+    "P_Banner": "https://i.ibb.co/1t3CdpRg/Lady-Law-Shield-Mockup.webp",
+    "P_Description": "Bridget was a Deputy Sheriff in Florida, and after spending time in patrol, she transferred to the Narcotics and Organized Crime Unit and joined the SWAT team.",
+    "P_Category": "Go High Level",
+    "P_Technologies": [
+      { "P_Tech_Label": "Go High Level", "P_Tech_Color": "#4acf27" },
+      { "P_Tech_Label": "CRM",           "P_Tech_Color": "#fdc400" },
+      { "P_Tech_Label": "CSS",           "P_Tech_Color": "#2965f1" },
+      { "P_Tech_Label": "Automations",   "P_Tech_Color": "#D3D3D3" },
+      { "P_Tech_Label": "JavaScript",    "P_Tech_Color": "#fdc400" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "2 weeks",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://app.leadcare.dk/v2/preview/PA0YEwzYwyYGI2vsBKXR"
+  },
+  {
+    "P_ID": "mindful",
+    "P_Name": "MindFul",
+    "P_Banner": "https://i.ibb.co/TxnvySQ2/Mind-Ful.webp",
+    "P_Description": "Transform Your Life Through Mindful Movement. Discover the perfect balance of yoga practice and personalized nutrition to achieve your wellness goals naturally and sustainably.",
+    "P_Category": "Go High Level",
+    "P_Technologies": [
+      { "P_Tech_Label": "Go High Level", "P_Tech_Color": "#4acf27" },
+      { "P_Tech_Label": "CRM",           "P_Tech_Color": "#fdc400" },
+      { "P_Tech_Label": "Automations",   "P_Tech_Color": "#D3D3D3" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "2 Days",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://app.leadcare.dk/v2/preview/tXvXKDXjXSqw1OrmiMoQ"
+  },
+  {
+    "P_ID": "mulch-recycling-center",
+    "P_Name": "Mulch Recycling Center",
+    "P_Banner": "https://i.ibb.co/XZ96hhyf/Mulch-Recycling.webp",
+    "P_Description": "At Mulch Recycling Center, we transform organic waste into premium mulch products that beautify landscapes while protecting our environment.",
+    "P_Category": "Go High Level",
+    "P_Technologies": [
+      { "P_Tech_Label": "Go High Level", "P_Tech_Color": "#4acf27" },
+      { "P_Tech_Label": "CRM",           "P_Tech_Color": "#fdc400" },
+      { "P_Tech_Label": "Automations",   "P_Tech_Color": "#D3D3D3" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "3 Days",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://app.mowery.pro/v2/preview/UvTZiEntpeAztMx4RoV9"
+  },
+  {
+    "P_ID": "the-rehab-room-academy",
+    "P_Name": "The Rehab Room Academy",
+    "P_Banner": "https://i.ibb.co/zVDfM9HQ/Rehab-Room.webp",
+    "P_Description": "My approach is tailored to your unique business needs, goals, and lifestyle, ensuring you have the tools and strategies to achieve long-term success without the burnout.",
+    "P_Category": "Go High Level",
+    "P_Technologies": [
+      { "P_Tech_Label": "Go High Level", "P_Tech_Color": "#4acf27" },
+      { "P_Tech_Label": "CRM",           "P_Tech_Color": "#fdc400" },
+      { "P_Tech_Label": "Automations",   "P_Tech_Color": "#D3D3D3" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "2 week",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://app.gohighlevel.com/v2/preview/0Nmx8XArHyJjEqJqLExj"
+  },
+  {
+    "P_ID": "melaine-trupp-wellness",
+    "P_Name": "Melaine Trupp Wellness",
+    "P_Banner": "https://i.ibb.co/60Q807vp/Melaine.webp",
+    "P_Description": "She's exhausted from holding it all together. Afraid to lose what she's built but even more afraid to lose herself. She's lived for everyone else, and now she wonders if it's too late to finally live for herself.",
+    "P_Category": "Go High Level",
+    "P_Technologies": [
+      { "P_Tech_Label": "Go High Level", "P_Tech_Color": "#4acf27" },
+      { "P_Tech_Label": "CRM",           "P_Tech_Color": "#fdc400" },
+      { "P_Tech_Label": "Automations",   "P_Tech_Color": "#D3D3D3" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "8 Days",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://melanietruppwellness.com/"
+  },
+  {
+    "P_ID": "fresh-boliun",
+    "P_Name": "Fresh Boliun",
+    "P_Banner": "https://i.ibb.co/gLRvJdK4/Fresh-Boliun.webp",
+    "P_Description": "This is your invitation to ditch the cubes and powders for good and return to the kind of cooking that feels natural, safe and like self-care.",
+    "P_Category": "Go High Level",
+    "P_Technologies": [
+      { "P_Tech_Label": "Go High Level", "P_Tech_Color": "#4acf27" },
+      { "P_Tech_Label": "CRM",           "P_Tech_Color": "#fdc400" },
+      { "P_Tech_Label": "Automations",   "P_Tech_Color": "#D3D3D3" }
+    ],
+    "projectType": "Web Development",
+    "projectStatus": "Completed",
+    "projectDuration": "4 Days",
+    "P_SourceCode_URL": "",
+    "P_LiveDemo_URL": "https://app.leadcare.dk/v2/preview/EBdpfBKzZHRDcd3aKV0l"
+  }
+]

@@ -1,14 +1,5 @@
-# Allow all crawlers
 User-agent: *
 Allow: /
+Disallow: /api/
 
-# Disallow admin and private paths
-Disallow: /admin
-Disallow: /private
-Disallow: /*.pdf$
-
-# Crawl delay (optional - adjust as needed)
-Crawl-delay: 1
-
-# Sitemap
 Sitemap: https://adeelsuleman.vercel.app/sitemap.xml

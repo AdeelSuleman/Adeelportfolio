@@ -1,0 +1,42 @@
+﻿   Γû▓ Next.js 15.3.3
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+Failed to compile.
+
+./src/Data/projects.js
+Module parse failed: Identifier 'LyfeCheckout' has already been declared (9:7)
+File was processed with these loaders:
+ * ./node_modules/next/dist/build/webpack/loaders/next-flight-client-module-loader.js
+ * ./node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+You may need an additional loader to handle the result of these loaders.
+| import LyfeCheckout from "../assets/projects/Lyfe/Lyfe_checkout.webp";
+| // Lyfe Pharmacy Gallery
+> import LyfeCheckout from "../assets/projects/Lyfe/Lyfe_checkout.webp";
+| export const projectsData = [
+|     {
+
+Import trace for requested module:
+./src/Data/projects.js
+./src/Screens/Case_Study_Page/CaseStudy.jsx
+./src/Screens/Case_Study_Page/CaseStudyClient.jsx
+
+./src/Data/projects.js
+Module parse failed: Identifier 'LyfeCheckout' has already been declared (9:7)
+File was processed with these loaders:
+ * ./node_modules/next/dist/build/webpack/loaders/next-flight-loader/index.js
+ * ./node_modules/next/dist/build/webpack/loaders/next-swc-loader.js
+You may need an additional loader to handle the result of these loaders.
+| import LyfeCheckout from "../assets/projects/Lyfe/Lyfe_checkout.webp";
+| // Lyfe Pharmacy Gallery
+> import LyfeCheckout from "../assets/projects/Lyfe/Lyfe_checkout.webp";
+| export const projectsData = [
+|     {
+
+Import trace for requested module:
+./src/Data/projects.js
+./app/sitemap.js
+./node_modules/next/dist/build/webpack/loaders/next-metadata-route-loader.js?filePath=e%3A%5Creactdemo%5CMy_3D_Portfolio%5Capp%5Csitemap.js&isDynamicRouteExtension=1!?__next_metadata_route__
+
+
+> Build failed because of webpack errors

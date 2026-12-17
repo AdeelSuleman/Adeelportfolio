@@ -1,3 +1,5 @@
+"use client";
+
 import { OrbitControls, useTexture } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
@@ -10,7 +12,6 @@ const Cylinder = memo(function Cylinder() {
   const targetRotation = useRef(0);
   const { viewport } = useThree();
 
-  // 🔥 stable scale (no recalculation every frame)
   const scale = useMemo(() => {
     const s = viewport.width / 2.3;
     return [s, s, s];
@@ -18,9 +19,7 @@ const Cylinder = memo(function Cylinder() {
 
   useFrame((_, delta) => {
     if (!meshRef.current) return;
-
     targetRotation.current += delta * 0.15;
-
     meshRef.current.rotation.y = THREE.MathUtils.lerp(
       meshRef.current.rotation.y,
       targetRotation.current,
@@ -31,11 +30,7 @@ const Cylinder = memo(function Cylinder() {
   return (
     <mesh ref={meshRef} scale={scale}>
       <cylinderGeometry args={[1, 1, 1, 80, 1, true]} />
-      <meshStandardMaterial
-        map={texture}
-        transparent
-        side={THREE.DoubleSide}
-      />
+      <meshStandardMaterial map={texture} transparent side={THREE.DoubleSide} />
     </mesh>
   );
 });
@@ -45,7 +40,7 @@ const ProjectCylinder = () => {
     <Canvas
       flat
       camera={{ fov: 15 }}
-      dpr={[1, 1.5]}     // 🔥 mobile GPU friendly
+      dpr={[1, 1.5]}
       gl={{ antialias: true, powerPreference: "high-performance" }}
     >
       <OrbitControls
@@ -54,17 +49,10 @@ const ProjectCylinder = () => {
         minPolarAngle={Math.PI / 2}
         maxPolarAngle={Math.PI / 2}
       />
-
       <ambientLight intensity={1} />
       <Cylinder />
-
       <EffectComposer>
-        <Bloom
-          mipmapBlur
-          intensity={7}
-          luminanceThreshold={1}
-          luminanceSmoothing={2}
-        />
+        <Bloom mipmapBlur intensity={7} luminanceThreshold={1} luminanceSmoothing={2} />
       </EffectComposer>
     </Canvas>
   );

@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useMemo, Suspense, memo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Points, PointMaterial, Preload } from "@react-three/drei";
@@ -6,19 +8,14 @@ import * as random from "maath/random/dist/maath-random.esm";
 const Stars = memo((props) => {
   const ref = useRef();
 
-  // ✅ geometry sirf ek dafa generate hogi
   const sphere = useMemo(() => {
-    const positions = new Float32Array(5000);
-    // ✅ Validate and ensure all values are numbers
+    // Array size must be divisible by 3 (x, y, z per point)
+    const positions = new Float32Array(5001);
     const generated = random.inSphere(positions, { radius: 1.2 });
-    
-    // ✅ Check for NaN values and replace with valid numbers
+    // Replace any NaN or Infinity values to prevent Three.js bounding sphere NaN error
     for (let i = 0; i < generated.length; i++) {
-      if (!isFinite(generated[i])) {
-        generated[i] = 0;
-      }
+      if (!isFinite(generated[i]) || isNaN(generated[i])) generated[i] = 0;
     }
-    
     return generated;
   }, []);
 
@@ -30,13 +27,7 @@ const Stars = memo((props) => {
 
   return (
     <group rotation={[0, 0, Math.PI / 4]}>
-      <Points
-        ref={ref}
-        positions={sphere}
-        stride={3}
-        frustumCulled
-        {...props}
-      >
+      <Points ref={ref} positions={sphere} stride={3} frustumCulled {...props}>
         <PointMaterial
           transparent
           color="#f272c8"
@@ -48,6 +39,8 @@ const Stars = memo((props) => {
     </group>
   );
 });
+
+Stars.displayName = "Stars";
 
 const StarsCanvas = memo(() => {
   return (
@@ -61,5 +54,7 @@ const StarsCanvas = memo(() => {
     </div>
   );
 });
+
+StarsCanvas.displayName = "StarsCanvas";
 
 export default StarsCanvas;

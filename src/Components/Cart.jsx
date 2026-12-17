@@ -1,171 +1,169 @@
-import { memo, useRef, useCallback, useState } from "react";
-import { FaGithub } from "react-icons/fa";
-import { FaArrowUpRightFromSquare } from "react-icons/fa6";
-import { FaArrowRightFromBracket } from "react-icons/fa6";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useMotionTemplate,
-} from "framer-motion";
-import "../index.css";
-import { Link } from "react-router-dom";
+"use client";
 
-const ROTATION_RANGE = 32.5;
+import { memo, useState, useRef, useCallback } from "react";
+import { FaGithub } from "react-icons/fa";
+import { FaArrowUpRightFromSquare, FaArrowRightFromBracket } from "react-icons/fa6";
+import { motion, useMotionValue, useSpring, useMotionTemplate } from "framer-motion";
+import Link from "next/link";
+import "../index.css";
+
+const ROTATION_RANGE = 18;
 const HALF = ROTATION_RANGE / 2;
 
+// Status badge color
+const statusColor = (status) => {
+  if (!status) return { bg: "bg-white/10", text: "text-white/50" };
+  if (status === "Completed")   return { bg: "bg-emerald-500/15", text: "text-emerald-400" };
+  if (status === "On Progress") return { bg: "bg-amber-500/15",   text: "text-amber-400"   };
+  return { bg: "bg-white/10", text: "text-white/60" };
+};
+
 const Cart = ({ index, project }) => {
-  const ref = useRef(null);
+  const ref    = useRef(null);
   const bounds = useRef(null);
+  const [mounted, setMounted] = useState(false);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
+  const xSpring = useSpring(x, { stiffness: 140, damping: 14 });
+  const ySpring = useSpring(y, { stiffness: 140, damping: 14 });
+  const transform = useMotionTemplate`perspective(700px) rotateX(${xSpring}deg) rotateY(${ySpring}deg)`;
 
-  const xSpring = useSpring(x, { stiffness: 150, damping: 12 });
-  const ySpring = useSpring(y, { stiffness: 150, damping: 12 });
-
-  const transform = useMotionTemplate`
-    rotateX(${xSpring}deg) rotateY(${ySpring}deg)
-  `;
-
-  // 🟢 cache bounding box
-  const handleMouseEnter = useCallback(() => {
-    if (ref.current) {
-      bounds.current = ref.current.getBoundingClientRect();
-    }
+  const onEnter = useCallback(() => {
+    setMounted(true);
+    if (ref.current) bounds.current = ref.current.getBoundingClientRect();
   }, []);
 
-  const handleMouseMove = useCallback(
-    (e) => {
-      if (!bounds.current) return;
-
-      const { left, top, width, height } = bounds.current;
-
-      const mouseX = (e.clientX - left) * ROTATION_RANGE;
-      const mouseY = (e.clientY - top) * ROTATION_RANGE;
-
-      const rX = (mouseY / height - HALF) * -1;
-      const rY = mouseX / width - HALF;
-
-      x.set(rX);
-      y.set(rY);
-    },
-    [x, y]
-  );
-
-  const handleMouseLeave = useCallback(() => {
-    x.set(0);
-    y.set(0);
+  const onMove = useCallback((e) => {
+    if (!bounds.current) return;
+    const { left, top, width, height } = bounds.current;
+    x.set(((e.clientY - top)  * ROTATION_RANGE / height - HALF) * -1);
+    y.set( (e.clientX - left) * ROTATION_RANGE / width  - HALF);
   }, [x, y]);
 
+  const onLeave = useCallback(() => { x.set(0); y.set(0); }, [x, y]);
+
+  if (!(project?.P_Name?.trim() || project?.P_Banner || project?.P_Description?.trim())) {
+    return null;
+  }
+
+  const sc = statusColor(project.projectStatus);
+
   return (
-    <section>
-      {/* Show card ONLY if project has at least a name or banner OR description (prevent empty card) */}
-      {(project?.P_Name?.trim() || project?.P_Banner?.trim() || project?.P_Description?.trim()) ? (
-        <motion.div
-          ref={ref}
-          key={index}
-          onMouseEnter={handleMouseEnter}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          style={{ transformStyle: "preserve-3d", transform }}
-          className={`relative bg-gray-500 shadow-xl rounded-2xl w-full`}
-        >
-          <div
-  style={{ transform: "translateZ(75px)" }}
-  className="relative rounded-2xl overflow-hidden bg-[#0b132b] p-3 flex flex-col"
->
-            <div className="relative w-full h-auto outline-none border-none">
-              {project.P_Banner ? (
-                <div className="w-full relative outline-none border-none focus:outline-none focus:ring-0">
-                  <img
-                    src={project.P_Banner}
-                    alt={project.P_Name}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full rounded-t-xl object-cover object-center outline-none border-none
-                    md:h-[140px]
-                    lg:h-[120px] 
-                    xl:h-[180px]"
-                  />
+    <motion.div
+      ref={ref}
+      onMouseEnter={onEnter}
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+      style={mounted ? { transform, transformStyle: "preserve-3d" } : { transformStyle: "preserve-3d" }}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
+      className="group relative rounded-2xl cursor-pointer"
+    >
+      {/* Glow border on hover */}
+      <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-[#d68c45]/60 to-[#f60100]/40 opacity-0 group-hover:opacity-100 transition-opacity duration-400 blur-[1px]" />
 
-                  <div className="absolute inset-0 w-full h-full bg-black/10"></div>
-                </div>
-              ) : null}
-
-              {/* Github Link */}
-              {project.P_SourceCode_URL && (
-                <div className="absolute inset-0 flex justify-end m-3 w-10 h-10 ml-auto">
-                  <div
-                    onClick={() =>
-                      window.open(project.P_SourceCode_URL, "_blank")
-                    }
-                    className="bg-gradient-to-r from-gray-700 to-black w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
-                    aria-label="Open source code on GitHub"
-                  >
-                    <FaGithub className="text-white text-[20px]" />
-                  </div>
-                </div>
-              )}
+      <div
+        style={{ transform: "translateZ(30px)" }}
+        className="relative rounded-2xl overflow-hidden bg-[#0b132b] border border-white/5 group-hover:border-transparent transition-colors duration-300 flex flex-col"
+      >
+        {/* ── Banner ── */}
+        <div className="relative overflow-hidden">
+          {project.P_Banner ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={project.P_Banner?.src || project.P_Banner}
+                alt={project.P_Name}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-[190px] object-cover object-top transition-transform duration-600 group-hover:scale-105"
+              />
+              {/* Gradient overlay — subtle, no color bleed */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+            </>
+          ) : (
+            <div className="w-full h-[190px] bg-gradient-to-br from-[#111827] to-[#0b132b] flex items-center justify-center">
+              <span className="text-white/10 text-5xl font-black">{project.P_Name?.[0]}</span>
             </div>
+          )}
 
-            <div className="pt-2">
-              <h3 className="text-[#d68c45] font-bold text-[24px]">
-                {project.P_Name}
-              </h3>
-              <p className="mt-2 text-secondary text-[14px] line-clamp-2">
-                {project.P_Description}
-              </p>
+          {/* GitHub top-right */}
+          {project.P_SourceCode_URL && (
+            <div
+              onClick={(e) => { e.stopPropagation(); window.open(project.P_SourceCode_URL, "_blank"); }}
+              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 backdrop-blur-sm border border-white/10 flex items-center justify-center hover:bg-black/80 transition-colors z-10"
+            >
+              <FaGithub className="text-white text-[13px]" />
             </div>
+          )}
 
-            <div className="flex flex-wrap gap-2 py-2">
-              {project.P_Technologies &&
-                project.P_Technologies.map((tech, i) =>
-                  tech.P_Tech_Label?.trim() ? (
-                    <p
-                      key={i}
-                      className="text-[12px] bg-gray-800 px-2 py-1 rounded-md"
-                      style={{ color: tech.P_Tech_Color }}
-                    >
-                      #{tech.P_Tech_Label}
-                    </p>
-                  ) : null
-                )}
-            </div>
+          {/* Status badge top-left */}
+          {project.projectStatus && (
+            <span className={`absolute top-3 left-3 text-[10px] font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm ${sc.bg} ${sc.text}`}>
+              {project.projectStatus}
+            </span>
+          )}
+        </div>
 
-            <div className="flex flex-wrap items-center justify-start py-2 gap-3">
-              {/* Button 1  */}
-              {project.P_LiveDemo_URL && (
-                <a href={project.P_LiveDemo_URL} target="_blank" rel="noopener noreferrer">
-                  <button 
-                    className="px-3 py-2 flex justify-between items-center gap-2 
-                        xs:text-[10px] md:text-[10px] xl:text-[12px] text-white bg-gradient-to-tr from-[#D68C45] to-[#4c2e12] rounded-xl transition 
-                        hover:bg-[#a45f23] focus:outline-none focus:ring-0">
-                    <span className="">Live Preview</span>
-                    <FaArrowUpRightFromSquare />
-                  </button>
-                </a>
-              )}
+        {/* ── Content ── */}
+        <div className="p-4 flex flex-col gap-2.5">
 
-              {/* Button 2  */}
-              {project.P_ID && (
-                <Link to={`/case-study/${project.P_ID}`}>
-                  <button
-                    className="px-3 py-2 flex justify-between items-center gap-2 
-                        xs:text-[10px] md:text-[10px] xl:text-[12px] text-white bg-gradient-to-tr from-[#bf2929] to-[#4d0909] rounded-xl 
-                        focus:outline-none focus:ring-0"
-                    type="button"
-                  >
-                    <span className="">Read Case Study</span>
-                    <FaArrowRightFromBracket />
-                  </button>
-                </Link>
-              )}
-            </div>
+          {/* Title row */}
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="text-white font-bold text-[17px] leading-snug group-hover:text-[#d68c45] transition-colors duration-300 line-clamp-1">
+              {project.P_Name}
+            </h3>
+            {project.projectDuration && (
+              <span className="text-[10px] text-white/40 whitespace-nowrap mt-0.5 shrink-0">
+                {project.projectDuration}
+              </span>
+            )}
           </div>
-        </motion.div>
-      ) : null}
-    </section>
+
+          {/* Description */}
+          <p className="text-secondary text-[12.5px] leading-relaxed line-clamp-2">
+            {project.P_Description}
+          </p>
+
+          {/* Tech tags */}
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {project.P_Technologies?.filter((t) => t.P_Tech_Label?.trim()).map((tech, i) => (
+              <span
+                key={i}
+                className="text-[10px] px-2 py-0.5 rounded-md bg-white/5"
+                style={{ color: tech.P_Tech_Color || "#aaa6c3" }}
+              >
+                #{tech.P_Tech_Label}
+              </span>
+            ))}
+          </div>
+
+          {/* Divider */}
+          <div className="h-px bg-white/5 mt-1" />
+
+          {/* Action buttons */}
+          <div className="flex flex-wrap items-center gap-2 pt-0.5">
+            {project.P_LiveDemo_URL && (
+              <a href={project.P_LiveDemo_URL} target="_blank" rel="noopener noreferrer">
+                <button className="px-3 py-1.5 flex items-center gap-1.5 text-[11px] font-medium text-white bg-gradient-to-tr from-[#D68C45] to-[#4c2e12] rounded-lg hover:opacity-90 transition-opacity">
+                  Live Preview <FaArrowUpRightFromSquare className="text-[9px]" />
+                </button>
+              </a>
+            )}
+            {project.P_ID && (
+              <Link href={`/case-study/${project.P_ID}`}>
+                <button className="px-3 py-1.5 flex items-center gap-1.5 text-[11px] font-medium text-white bg-gradient-to-tr from-[#bf2929] to-[#4d0909] rounded-lg hover:opacity-90 transition-opacity">
+                  Case Study <FaArrowRightFromBracket className="text-[9px]" />
+                </button>
+              </Link>
+            )}
+          </div>
+        </div>
+      </div>
+    </motion.div>
   );
 };
 

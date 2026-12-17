@@ -1,52 +1,40 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+"use client";
+
+import { Suspense, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { styles } from "../Styles";
 import { Button } from "./Button";
-import Banner from "../assets/HeroBanner.webp"
-// import { ComputerCanvas } from "./Canvas/Computer";
+import Banner from "../assets/HeroBanner.webp";
 
-// ✅ Lazy load 3D canvas (BIGGEST WIN)
-const ComputerCanvas = lazy(() => import("./Canvas/Computer"));
+// SSR disabled — WebGL only works in browser
+const ComputerCanvas = dynamic(() => import("./Canvas/Computer"), { ssr: false });
 
 const heroVariants = {
   hidden: { y: 0, opacity: 1 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: { duration: 1.5, delay: 0 },
-  },
+  visible: { y: 0, opacity: 1, transition: { duration: 1.5, delay: 0 } },
 };
 
 const subTextVariants = {
   hidden: { y: 400, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: { duration: 1.5, delay: 0.1 },
-  },
+  visible: { y: 0, opacity: 1, transition: { duration: 1.5, delay: 0.1 } },
 };
 
 const lineVariants = {
   hidden: { x: -300, opacity: 0 },
-  visible: {
-    x: 0,
-    opacity: 1,
-    transition: {
-      duration: 1.5,
-      delay: 0.2,
-      ease: "easeInOut",
-    },
-  },
+  visible: { x: 0, opacity: 1, transition: { duration: 1.5, delay: 0.2, ease: "easeInOut" } },
 };
 
 const Hero = () => {
+  // Mount canvas as soon as component renders — GLTF is already being
+  // preloaded by ClientLayout during the app loader screen, so by the
+  // time this mounts the asset is likely already in the browser cache.
+  const [canvasReady, setCanvasReady] = useState(false);
 
-  const [showCanvas, setShowCanvas] = useState(false);
-
-  // 🧠 Load 3D AFTER first paint
   useEffect(() => {
-    const id = requestIdleCallback(() => setShowCanvas(true));
-    return () => cancelIdleCallback(id);
+    // Wait one frame so the Hero text paints first, then mount canvas
+    const raf = requestAnimationFrame(() => setCanvasReady(true));
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   return (
@@ -55,16 +43,20 @@ const Hero = () => {
       className="relative w-full lg:h-[105vh] md:h-[95vh] h-[100vh] mx-auto"
       aria-label="Hero Section"
     >
-    {/* ✅ HERO IMAGE (LCP ELEMENT) */}
-    <picture className="absolute inset-0 -z-10">
-      <source srcSet={Banner} type="image/webp" />
-      <img src={Banner} alt="Hero Banner" className="w-full h-full object-cover" />
-    </picture>
+      {/* Hero background image */}
+      <picture className="absolute inset-0 -z-10">
+        <source srcSet={Banner.src || Banner} type="image/webp" />
+        <img
+          src={Banner.src || Banner}
+          alt="Hero Banner"
+          className="w-full h-full object-cover"
+        />
+      </picture>
 
       <div
         className={`absolute inset-0 top-[120px] max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5`}
       >
-        {/* Line */}
+        {/* Decorative line */}
         <motion.div
           variants={lineVariants}
           initial="hidden"
@@ -77,61 +69,63 @@ const Hero = () => {
         </motion.div>
 
         <div className="mb-[50px] z-10 relative">
-          {/* Heading (LCP ELEMENT – now clean) */}
           <motion.h1
             variants={heroVariants}
             initial="hidden"
             animate="visible"
             className={`${styles.heroHeadText} text-white`}
           >
-            I'm <span className="text-[#d68c45]">Adeel Suleman</span>
+            I&apos;m <span className="text-[#d68c45]">Adeel Suleman</span>
           </motion.h1>
 
-          {/* Paragraph */}
+          <motion.h2
+            variants={subTextVariants}
+            initial="hidden"
+            animate="visible"
+            className="text-gray-200 font-bold text-3xl"
+          >
+            Frontend Developer | GoHighLevel Specialist
+          </motion.h2>
+
           <motion.p
             variants={subTextVariants}
             initial="hidden"
             animate="visible"
-            className={`${styles.heroSubText} mt-2 text-white-100 pb-5`}
+            className={`${styles.heroSubText} mt-2 text-white-100 pb-5 w-1/2`}
           >
-            I develop 3D visuals, user <br className="sm:block hidden" />
-            interfaces and web applications
+            I build modern web applications, responsive user interfaces, and smart business automation solutions using React.js, Next.js, and GoHighLevel.
           </motion.p>
 
-          <Button text="Explore Our Projects" link="/projects" hoverText="#292929" color1="#D68C45" color2="#4c2e12" />
+          <Button
+            text="Explore Our Projects"
+            link="/projects"
+            hoverText="#292929"
+            color1="#D68C45"
+            color2="#4c2e12"
+          />
           <br />
           <Button text="Contact" ids="contact" color1="#bf2929" color2="#4d0909" />
         </div>
       </div>
 
-      {/* 3D Canvas – Lazy Loaded (UI SAME) */}
-      {showCanvas && (
+      {/* 3D Canvas — mounts after first paint, GLTF already preloaded */}
+      {canvasReady && (
         <Suspense fallback={null}>
           <ComputerCanvas />
         </Suspense>
       )}
-      {/* <Suspense fallback={null}> */}
-      {/* <ComputerCanvas /> */}
-      {/* </Suspense> */}
 
-      {/* Scroll Indicator */}
+      {/* Scroll indicator */}
       <div className="absolute xs:bottom-10 bottom-10 w-full flex justify-center items-center">
         <div
           className="w-[30px] h-[54px] rounded-3xl border-2 border-secondary flex justify-center items-start p-1 cursor-pointer"
-          onClick={() => {
-            const section = document.getElementById("about");
-            if (section) {
-              section.scrollIntoView({ behavior: "smooth" });
-            }
-          }}
+          onClick={() =>
+            document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })
+          }
         >
           <motion.div
             animate={{ y: [0, 24, 0] }}
-            transition={{
-              duration: 1.5,
-              repeat: Infinity,
-              repeatType: "loop",
-            }}
+            transition={{ duration: 1.5, repeat: Infinity, repeatType: "loop" }}
             className="w-3 h-3 rounded-full bg-secondary mb-1"
             aria-hidden="true"
           />

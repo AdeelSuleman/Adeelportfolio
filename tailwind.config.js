@@ -1,8 +1,8 @@
 /** @type {import('tailwindcss').Config} */
-export default {
+module.exports = {
   content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   mode: "jit",
   theme: {
@@ -26,18 +26,17 @@ export default {
         xl: "1280px",
       },
       animation: {
-    'spin-slow': 'spin 8s linear infinite',
-    'spin-reverse-slow': 'spin-reverse 10s linear infinite',
-    'spin-slower': 'spin 15s linear infinite',
-  },
-  keyframes: {
-    'spin-reverse': {
-      from: { transform: 'rotate(360deg)' },
-      to: { transform: 'rotate(0deg)' },
-    },
-  },
+        "spin-slow": "spin 8s linear infinite",
+        "spin-reverse-slow": "spin-reverse 10s linear infinite",
+        "spin-slower": "spin 15s linear infinite",
+      },
+      keyframes: {
+        "spin-reverse": {
+          from: { transform: "rotate(360deg)" },
+          to: { transform: "rotate(0deg)" },
+        },
+      },
     },
   },
   plugins: [],
-}
-
+};
