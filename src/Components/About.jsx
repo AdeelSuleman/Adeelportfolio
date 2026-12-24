@@ -129,7 +129,7 @@ const About = () => {
             >
               <Image
                 src={porfile}
-                alt="Adeel Suleman profile image"
+                alt="Adeel Suleman - Front-End Developer"
                 loading="eager"
                 width={384}
                 height={384}

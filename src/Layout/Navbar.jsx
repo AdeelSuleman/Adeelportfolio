@@ -84,6 +84,7 @@ const Navbar = () => {
 
   return (
     <nav
+      aria-label="Main navigation"
       className={`${styles.paddingX} w-full flex items-center py-3 lg:fixed lg:top-0 z-[1]
       ${scroll ? "bg-[#0b132b] z-30 transition-all duration-[2.5]" : "xs:bg-[#0b132b] lg:bg-transparent"}`}
     >
@@ -117,6 +118,9 @@ const Navbar = () => {
               variants={menuVariant}
               initial="hidden"
               animate="visible"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") handleNavClick(items, index); }}
               className={`text-[18px] hover:text-[#d68c45] font-semibold cursor-pointer ${
                 active === index
                   ? "text-[#d68c45] border-0 border-b-2 border-[#d68c45] pb-1"
@@ -132,14 +136,21 @@ const Navbar = () => {
         </ul>
 
         <div className="lg:hidden flex flex-1 justify-end items-center">
-          <Image
-            src={menu}
-            alt="Open navigation menu"
-            width={28}
-            height={28}
-            className="w-[28px] h-[28px] object-contain cursor-pointer"
+          <button
+            aria-label="Open navigation menu"
+            aria-expanded={showMyModal}
+            className="focus:outline-none focus:ring-2 focus:ring-[#d68c45] rounded"
             onClick={() => setShowMyModal(true)}
-          />
+          >
+            <Image
+              src={menu}
+              alt=""
+              aria-hidden="true"
+              width={28}
+              height={28}
+              className="w-[28px] h-[28px] object-contain"
+            />
+          </button>
         </div>
       </div>
 

@@ -2,6 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Prevent layout shift from font loading */
+@font-face {
+  font-family: 'Poppins';
+  font-display: optional;
+}
+
+/* Reduce paint complexity */
+img, video {
+  content-visibility: auto;
+}
+
+/* Prevent CLS from images without dimensions */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 *,
 *::before,
 *::after {

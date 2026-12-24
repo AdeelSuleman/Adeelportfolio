@@ -91,21 +91,21 @@ const Contact = () => {
             {/* Honeypot — hidden from humans, bots fill it */}
             <input type="text" name="honeypot" value={form.honeypot} onChange={handleChange} style={{ display: "none" }} tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
-            <label className="flex flex-col gap-2">
+            <label className="flex flex-col gap-2" htmlFor="contact-name">
               <span className="text-white font-medium text-lg">Your Name</span>
-              <input type="text" name="name" value={form.name} onChange={handleChange} placeholder="What's your name?" autoComplete="name" className={`bg-[#091533] py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none font-medium border ${errors.name ? "border-red-500" : "border-transparent focus:border-[#d68c45]/50"} transition-colors`} />
+              <input id="contact-name" type="text" name="name" value={form.name} onChange={handleChange} placeholder="What's your name?" autoComplete="name" className={`bg-[#091533] py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none font-medium border ${errors.name ? "border-red-500" : "border-transparent focus:border-[#d68c45]/50"} transition-colors`} />
               {errors.name && <span className="text-red-400 text-[12px]">{errors.name}</span>}
             </label>
 
-            <label className="flex flex-col gap-2">
+            <label className="flex flex-col gap-2" htmlFor="contact-email">
               <span className="text-white font-medium text-lg">Your Email</span>
-              <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="What's your email?" autoComplete="email" className={`bg-[#091533] py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none font-medium border ${errors.email ? "border-red-500" : "border-transparent focus:border-[#d68c45]/50"} transition-colors`} />
+              <input id="contact-email" type="email" name="email" value={form.email} onChange={handleChange} placeholder="What's your email?" autoComplete="email" className={`bg-[#091533] py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none font-medium border ${errors.email ? "border-red-500" : "border-transparent focus:border-[#d68c45]/50"} transition-colors`} />
               {errors.email && <span className="text-red-400 text-[12px]">{errors.email}</span>}
             </label>
 
-            <label className="flex flex-col gap-2">
+            <label className="flex flex-col gap-2" htmlFor="contact-message">
               <span className="text-white font-medium text-lg">Message</span>
-              <textarea rows={7} name="message" value={form.message} onChange={handleChange} placeholder="What would you like to say?" className={`bg-[#091533] py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none font-medium border ${errors.message ? "border-red-500" : "border-transparent focus:border-[#d68c45]/50"} transition-colors resize-none`} />
+              <textarea id="contact-message" rows={7} name="message" value={form.message} onChange={handleChange} placeholder="What would you like to say?" className={`bg-[#091533] py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none font-medium border ${errors.message ? "border-red-500" : "border-transparent focus:border-[#d68c45]/50"} transition-colors resize-none`} />
               {errors.message && <span className="text-red-400 text-[12px]">{errors.message}</span>}
             </label>
 

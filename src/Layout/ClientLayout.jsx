@@ -37,7 +37,7 @@ const ClientLayout = ({ children }) => {
     const timer = setTimeout(() => {
       setLoading(false);
       document.body.style.overflow = "auto";
-    }, 1200);
+    }, 600);
 
     return () => {
       clearTimeout(timer);

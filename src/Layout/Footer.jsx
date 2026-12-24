@@ -67,6 +67,9 @@ const Footer = () => {
             {navLinks.map((link, i) => (
               <li
                 key={i}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") handleNavClick(link, i); }}
                 className={`list-none mt-2 text-center text-[13px] flex justify-center items-center gap-2
                   hover:scale-105 hover:font-semibold hover:text-[#d68c45] cursor-pointer transition-all duration-300
                   ${i === active ? "text-[#d68c45] scale-105" : "text-white"}`}
@@ -105,7 +108,7 @@ const Footer = () => {
           <h1 className="font-semibold text-[22px] text-center text-[#d68c45] lg:text-left">Social Media</h1>
           <ul className="mt-5 grid items-center xs:grid-cols-6 md:grid-cols-6 lg:grid-cols-2 gap-2">
             {SocialMediaLinks.map((socialmedia, i) => (
-              <a href={socialmedia.url} key={i} target="_blank" rel="noopener noreferrer">
+              <a href={socialmedia.url} key={i} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${socialmedia.title} profile`}>
                 <li
                   className="flex justify-center lg:justify-start items-center gap-2 relative overflow-hidden cursor-pointer group"
                   onMouseEnter={(e) => { e.currentTarget.style.color = socialmedia.iconColor; }}

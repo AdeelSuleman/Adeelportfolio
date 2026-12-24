@@ -2,6 +2,12 @@ import "../src/index.css";
 import "../src/Loader/AppLoader.css";
 import ClientLayoutWrapper from "../src/Layout/ClientLayoutWrapper";
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0B0D19",
+};
+
 export const metadata = {
   metadataBase: new URL("https://adeelsuleman.vercel.app"),
   title: {
@@ -41,20 +47,25 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#0B0D19" />
         {/* DNS prefetch for faster font resolution */}
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=optional"
           rel="stylesheet"
         />
-        {/* Preload the 3D model so it's ready before the canvas mounts */}
-        <link rel="preload" href="/desktop_pc/scene.gltf" as="fetch" crossOrigin="anonymous" />
-        <link rel="preload" href="/desktop_pc/scene.bin" as="fetch" crossOrigin="anonymous" />
       </head>
       <body style={{ fontFamily: "'Poppins', system-ui, sans-serif", backgroundColor: "#0B0D19" }}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[99999] focus:px-4 focus:py-2 focus:bg-[#d68c45] focus:text-black focus:font-bold focus:rounded-lg"
+        >
+          Skip to main content
+        </a>
         <ClientLayoutWrapper>{children}</ClientLayoutWrapper>
       </body>
     </html>

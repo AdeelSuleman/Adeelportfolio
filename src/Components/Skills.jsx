@@ -150,7 +150,7 @@ const CategoryBlock = memo(({ category, index }) => (
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: "-60px" }}
     transition={{ duration: 0.5, delay: index * 0.1 }}
-    className="relative rounded-2xl p-6 bg-[#0b132b]/60 border border-white/5 backdrop-blur-sm"
+    className="relative rounded-2xl p-6 bg-[#0b132b] border border-white/5"
   >
     <div className="flex items-center gap-2 mb-6">
       <span

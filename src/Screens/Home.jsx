@@ -36,7 +36,7 @@ const ScrollHandler = () => {
 
 const Home = () => {
   return (
-    <main className="overflow-x-hidden">
+    <main id="main-content" className="overflow-x-hidden">
       <div className="relative z-0 bg-[#0B0D19]">
 
         {/* Scroll handler */}

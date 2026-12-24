@@ -48,7 +48,9 @@ const Hero = () => {
         <source srcSet={Banner.src || Banner} type="image/webp" />
         <img
           src={Banner.src || Banner}
-          alt="Hero Banner"
+          alt="Adeel Suleman's portfolio hero background"
+          fetchPriority="high"
+          decoding="sync"
           className="w-full h-full object-cover"
         />
       </picture>
@@ -116,8 +118,12 @@ const Hero = () => {
       )}
 
       {/* Scroll indicator */}
-      <div className="absolute xs:bottom-10 bottom-10 w-full flex justify-center items-center">
-        <div
+      <div
+        className="absolute xs:bottom-10 bottom-10 w-full flex justify-center items-center"
+        role="presentation"
+      >
+        <button
+          aria-label="Scroll down to about section"
           className="w-[30px] h-[54px] rounded-3xl border-2 border-secondary flex justify-center items-start p-1 cursor-pointer"
           onClick={() =>
             document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })
@@ -129,7 +135,7 @@ const Hero = () => {
             className="w-3 h-3 rounded-full bg-secondary mb-1"
             aria-hidden="true"
           />
-        </div>
+        </button>
       </div>
     </section>
   );
