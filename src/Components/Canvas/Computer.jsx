@@ -4,11 +4,8 @@ import { Suspense, useEffect, useState, memo, useRef } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, useGLTF, Preload, useProgress } from "@react-three/drei";
 
-// Kick off GLTF preload the moment this module is imported —
-// by this time the browser has already started fetching the files
-// via the <link rel="preload"> tags in layout.jsx, so drei's cache
-// will resolve almost instantly.
-useGLTF.preload("/desktop_pc/scene.gltf");
+// Do NOT preload at module level — textures are 8MB+
+// They load when canvas actually mounts (after user interaction)
 
 const Computer = memo(({ isMobile }) => {
   const computer = useGLTF("/desktop_pc/scene.gltf");

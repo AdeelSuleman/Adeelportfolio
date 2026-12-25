@@ -7,8 +7,11 @@ import dynamic from "next/dynamic";
 import Hero from "../Components/Hero";
 import Contact from "../Components/Contact";
 
-// SSR disabled for Stars canvas (WebGL)
-const StarsCanvas = dynamic(() => import("../Components/Canvas/Stars"), { ssr: false });
+// SSR disabled for Stars canvas (WebGL) — deferred load
+const StarsCanvas = dynamic(() => import("../Components/Canvas/Stars"), {
+  ssr: false,
+  loading: () => null,
+});
 
 // Lazy load below-fold sections
 const About            = lazy(() => import("../Components/About"));

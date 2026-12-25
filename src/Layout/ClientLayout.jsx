@@ -15,25 +15,6 @@ const ClientLayout = ({ children }) => {
   useEffect(() => {
     document.body.style.overflow = "hidden";
 
-    // Preload the 3D model files during the loader screen so they are
-    // already cached by the time the Canvas mounts — eliminates the
-    // "blank canvas waiting for GLTF" delay the user sees after the loader.
-    const preloadGltf = () => {
-      const urls = ["/desktop_pc/scene.gltf", "/desktop_pc/scene.bin"];
-      urls.forEach((url) => {
-        const link = document.createElement("link");
-        link.rel = "preload";
-        link.as = "fetch";
-        link.href = url;
-        link.crossOrigin = "anonymous";
-        document.head.appendChild(link);
-      });
-    };
-
-    preloadGltf();
-
-    // Keep loader visible for 1200ms so the GLTF fetch has time to warm up,
-    // then reveal the page. Canvas will appear almost immediately after.
     const timer = setTimeout(() => {
       setLoading(false);
       document.body.style.overflow = "auto";

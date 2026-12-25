@@ -1,61 +1,88 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useState, useRef, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { styles } from "../Styles";
 import { Button } from "./Button";
 import Banner from "../assets/HeroBanner.webp";
 
-// SSR disabled — WebGL only works in browser
-const ComputerCanvas = dynamic(() => import("./Canvas/Computer"), { ssr: false });
+// Load 3D canvas only when needed — huge perf gain
+const ComputerCanvas = dynamic(() => import("./Canvas/Computer"), {
+  ssr: false,
+  loading: () => null,
+});
 
 const heroVariants = {
   hidden: { y: 0, opacity: 1 },
-  visible: { y: 0, opacity: 1, transition: { duration: 1.5, delay: 0 } },
+  visible: { y: 0, opacity: 1, transition: { duration: 0.8, delay: 0 } },
 };
 
 const subTextVariants = {
-  hidden: { y: 400, opacity: 0 },
-  visible: { y: 0, opacity: 1, transition: { duration: 1.5, delay: 0.1 } },
+  hidden: { y: 40, opacity: 0 },
+  visible: { y: 0, opacity: 1, transition: { duration: 0.8, delay: 0.15 } },
 };
 
 const lineVariants = {
-  hidden: { x: -300, opacity: 0 },
-  visible: { x: 0, opacity: 1, transition: { duration: 1.5, delay: 0.2, ease: "easeInOut" } },
+  hidden: { x: -100, opacity: 0 },
+  visible: { x: 0, opacity: 1, transition: { duration: 0.6, delay: 0.1, ease: "easeOut" } },
 };
 
 const Hero = () => {
-  const [canvasReady, setCanvasReady] = useState(false);
-  const [isMobileDevice, setIsMobileDevice] = useState(false);
+  const [showCanvas, setShowCanvas] = useState(false);
+  const [isDesktop, setIsDesktop]   = useState(false);
+  const heroRef = useRef(null);
+  const timerRef = useRef(null);
+
+  const loadCanvas = useCallback(() => {
+    if (!showCanvas && isDesktop) setShowCanvas(true);
+  }, [showCanvas, isDesktop]);
 
   useEffect(() => {
-    // Skip 3D canvas entirely on mobile — massive perf gain
-    const mobile = window.innerWidth < 768 ||
-      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-    setIsMobileDevice(mobile);
+    // Only load on desktop with decent screen
+    const desktop = window.innerWidth >= 1024 &&
+      !(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent));
+    setIsDesktop(desktop);
+    if (!desktop) return;
 
-    if (!mobile) {
-      // Wait one frame so Hero text paints first, then mount canvas
-      const raf = requestAnimationFrame(() => setCanvasReady(true));
-      return () => cancelAnimationFrame(raf);
-    }
-  }, []);
+    // Load canvas after 3 seconds OR on first user interaction — whichever comes first
+    // This ensures LCP element (hero text) paints without 3D blocking
+    timerRef.current = setTimeout(() => setShowCanvas(true), 3000);
+
+    const onInteract = () => {
+      clearTimeout(timerRef.current);
+      setShowCanvas(true);
+    };
+
+    window.addEventListener("mousemove", onInteract, { once: true, passive: true });
+    window.addEventListener("scroll",    onInteract, { once: true, passive: true });
+    window.addEventListener("keydown",   onInteract, { once: true, passive: true });
+
+    return () => {
+      clearTimeout(timerRef.current);
+      window.removeEventListener("mousemove", onInteract);
+      window.removeEventListener("scroll",    onInteract);
+      window.removeEventListener("keydown",   onInteract);
+    };
+  }, [isDesktop]);
 
   return (
     <section
+      ref={heroRef}
       id="home"
       className="relative w-full lg:h-[105vh] md:h-[95vh] h-[100vh] mx-auto"
       aria-label="Hero Section"
     >
-      {/* Hero background image */}
+      {/* LCP element — background image, highest priority */}
       <picture className="absolute inset-0 -z-10">
         <source srcSet={Banner.src || Banner} type="image/webp" />
         <img
           src={Banner.src || Banner}
-          alt="Adeel Suleman's portfolio hero background"
+          alt="Adeel Suleman portfolio hero background"
           fetchPriority="high"
           decoding="sync"
+          width={1920}
+          height={1080}
           className="w-full h-full object-cover"
         />
       </picture>
@@ -115,24 +142,19 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* 3D Canvas — desktop only, mounts after first paint */}
-      {canvasReady && !isMobileDevice && (
+      {/* 3D Canvas — loads after interaction or 3s delay, desktop only */}
+      {showCanvas && (
         <Suspense fallback={null}>
           <ComputerCanvas />
         </Suspense>
       )}
 
       {/* Scroll indicator */}
-      <div
-        className="absolute xs:bottom-10 bottom-10 w-full flex justify-center items-center"
-        role="presentation"
-      >
+      <div className="absolute xs:bottom-10 bottom-10 w-full flex justify-center items-center">
         <button
           aria-label="Scroll down to about section"
           className="w-[30px] h-[54px] rounded-3xl border-2 border-secondary flex justify-center items-start p-1 cursor-pointer"
-          onClick={() =>
-            document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })
-          }
+          onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}
         >
           <motion.div
             animate={{ y: [0, 24, 0] }}
