@@ -26,15 +26,20 @@ const lineVariants = {
 };
 
 const Hero = () => {
-  // Mount canvas as soon as component renders — GLTF is already being
-  // preloaded by ClientLayout during the app loader screen, so by the
-  // time this mounts the asset is likely already in the browser cache.
   const [canvasReady, setCanvasReady] = useState(false);
+  const [isMobileDevice, setIsMobileDevice] = useState(false);
 
   useEffect(() => {
-    // Wait one frame so the Hero text paints first, then mount canvas
-    const raf = requestAnimationFrame(() => setCanvasReady(true));
-    return () => cancelAnimationFrame(raf);
+    // Skip 3D canvas entirely on mobile — massive perf gain
+    const mobile = window.innerWidth < 768 ||
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    setIsMobileDevice(mobile);
+
+    if (!mobile) {
+      // Wait one frame so Hero text paints first, then mount canvas
+      const raf = requestAnimationFrame(() => setCanvasReady(true));
+      return () => cancelAnimationFrame(raf);
+    }
   }, []);
 
   return (
@@ -110,8 +115,8 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* 3D Canvas — mounts after first paint, GLTF already preloaded */}
-      {canvasReady && (
+      {/* 3D Canvas — desktop only, mounts after first paint */}
+      {canvasReady && !isMobileDevice && (
         <Suspense fallback={null}>
           <ComputerCanvas />
         </Suspense>

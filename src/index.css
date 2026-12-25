@@ -19,6 +19,13 @@ img {
   height: auto;
 }
 
+/* Apply content-visibility to below-fold sections for faster initial render */
+.below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px;
+}
+
+
 *,
 *::before,
 *::after {

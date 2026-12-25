@@ -8,7 +8,7 @@ import LyfeCheckout from "../assets/projects/Lyfe/Lyfe_checkout.webp";
 
 // TechAventus Gallery
 import TechAventusBanner   from "../assets/projects/TechAventus/TechAventus.webp";
-import TechAventusHome     from "../assets/projects/TechAventus/TechAventus_Home.png";
+// import TechAventusHome     from "../assets/projects/TechAventus/TechAventus_Home.png"; // PNG deleted
 import TechAventusAbout    from "../assets/projects/TechAventus/TechAventus_About.webp";
 import TechAventusPortfolio  from "../assets/projects/TechAventus/TechAventus_Portfolio.webp";
 import TechAventusFunnel from "../assets/projects/TechAventus/TechAventus_Funnel.webp";
@@ -28,7 +28,7 @@ export const projectsData = [
     P_Name: "TechAventus",
     P_Banner: TechAventusBanner,
     P_Gallery: [
-      TechAventusHome,
+      TechAventusBanner,
       TechAventusAbout,
       TechAventusPortfolio,
       TechAventusFunnel,

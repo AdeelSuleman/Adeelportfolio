@@ -1,24 +1,24 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Compress output
   compress: true,
+  poweredByHeader: false,
 
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "i.ibb.co" },
     ],
     formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
+    minimumCacheTTL: 60 * 60 * 24 * 30,
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    dangerouslyAllowSVG: false,
   },
 
-  // Reduce JS bundle
   experimental: {
     optimizePackageImports: ["framer-motion", "react-icons"],
   },
 
-  // Keep Three.js packages server-external — they must NOT run during SSR
+  // Three.js must not run during SSR
   serverExternalPackages: [
     "three",
     "@react-three/fiber",
@@ -37,21 +37,39 @@ const nextConfig = {
       {
         source: "/(.*)",
         headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "DENY" },
-          { key: "X-XSS-Protection", value: "1; mode=block" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "X-Content-Type-Options",  value: "nosniff" },
+          { key: "X-Frame-Options",          value: "DENY" },
+          { key: "X-XSS-Protection",         value: "1; mode=block" },
+          { key: "Referrer-Policy",           value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy",        value: "camera=(), microphone=(), geolocation=()" },
+          // Cache static assets aggressively
+          { key: "Cache-Control",             value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      // HTML pages — no cache
+      {
+        source: "/",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
         ],
       },
     ];
   },
 
-  webpack(config) {
+  webpack(config, { dev, isServer }) {
     config.module.rules.push({
       test: /\.(glb|gltf)$/,
       type: "asset/resource",
     });
+
+    // Production: minimize bundle
+    if (!dev && !isServer) {
+      config.optimization = {
+        ...config.optimization,
+        moduleIds: "deterministic",
+      };
+    }
+
     return config;
   },
 };

@@ -34,29 +34,28 @@ export const metadata = {
     images: ["/og-image.png"],
     creator: "@adeelsuleman",
   },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 } },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
+  },
   icons: {
     icon: [{ url: "/favicon.webp", type: "image/webp" }],
     apple: "/favicon.webp",
     shortcut: "/favicon.webp",
   },
-  verification: { google: "" },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#0B0D19" />
-        {/* DNS prefetch for faster font resolution */}
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+        {/* Non-render-blocking font: load after page renders */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=optional"
           rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap"
         />
       </head>
       <body style={{ fontFamily: "'Poppins', system-ui, sans-serif", backgroundColor: "#0B0D19" }}>
