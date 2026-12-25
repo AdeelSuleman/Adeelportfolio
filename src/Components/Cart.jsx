@@ -16,6 +16,9 @@ const statusColor = (status) => {
 };
 
 const Cart = ({ index, project }) => {
+  // First 3 cards load eagerly (above fold), rest lazy
+  const imgLoading = index < 3 ? "eager" : "lazy";
+  const imgFetchPriority = index === 0 ? "high" : "auto";
   if (!(project?.P_Name?.trim() || project?.P_Banner || project?.P_Description?.trim())) {
     return null;
   }
@@ -40,7 +43,8 @@ const Cart = ({ index, project }) => {
               <img
                 src={project.P_Banner?.src || project.P_Banner}
                 alt={project.P_Name}
-                loading="lazy"
+                loading={imgLoading}
+                fetchPriority={imgFetchPriority}
                 decoding="async"
                 className="w-full h-[190px] object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />

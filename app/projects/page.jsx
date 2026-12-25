@@ -6,5 +6,14 @@ export const metadata = {
 };
 
 export default function ProjectsPage() {
-  return <PortfolioClient />;
+  return (
+    <>
+      <head>
+        {/* Preconnect to image CDN for faster project image loading */}
+        <link rel="preconnect" href="https://i.ibb.co" />
+        <link rel="dns-prefetch" href="https://i.ibb.co" />
+      </head>
+      <PortfolioClient />
+    </>
+  );
 }

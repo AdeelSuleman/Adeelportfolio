@@ -67,7 +67,7 @@ const Work = () => {
         )}
       </p>
 
-      {/* ── Projects grid ── */}
+      {/* ── Projects grid — render all but images lazy load ── */}
       <div className="mt-10 grid xs:grid-cols-1 xs:w-[90%] xs:mx-auto xs:gap-5 md:grid-cols-2 md:w-full lg:grid-cols-3 lg:gap-6 xl:gap-8">
         {filteredProjects.map((project, index) => (
           <MemoCart key={project.P_ID ?? index} index={index} project={project} />

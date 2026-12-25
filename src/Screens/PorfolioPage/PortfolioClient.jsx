@@ -1,8 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
-
-const Portfolio = dynamic(() => import("./Portfolio"), { ssr: false });
+import Portfolio from "./Portfolio";
 
 export default function PortfolioClient() {
   return <Portfolio />;
