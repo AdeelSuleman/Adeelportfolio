@@ -75,14 +75,17 @@ const Hero = () => {
     >
       {/* LCP element — background image, highest priority */}
       <picture className="absolute inset-0 -z-10">
+        <source
+          media="(max-width: 768px)"
+          srcSet={Banner.src || Banner}
+          type="image/webp"
+        />
         <source srcSet={Banner.src || Banner} type="image/webp" />
         <img
           src={Banner.src || Banner}
           alt="Adeel Suleman portfolio hero background"
           fetchPriority="high"
-          decoding="sync"
-          width={1920}
-          height={1080}
+          decoding="async"
           className="w-full h-full object-cover"
         />
       </picture>

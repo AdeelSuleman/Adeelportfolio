@@ -50,15 +50,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        {/* Non-render-blocking font: load after page renders */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap"
-        />
+        {/* No external fonts — zero render-blocking network requests */}
       </head>
-      <body style={{ fontFamily: "'Poppins', system-ui, sans-serif", backgroundColor: "#0B0D19" }}>
+      <body style={{ fontFamily: "'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif", backgroundColor: "#0B0D19" }}>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[99999] focus:px-4 focus:py-2 focus:bg-[#d68c45] focus:text-black focus:font-bold focus:rounded-lg"

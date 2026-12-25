@@ -1,27 +1,25 @@
 "use client";
 
-import { lazy, Suspense, memo } from "react";
+import { lazy, Suspense, memo, useState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
-import { useEffect } from "react";
 import dynamic from "next/dynamic";
 import Hero from "../Components/Hero";
 import Contact from "../Components/Contact";
 
-// SSR disabled for Stars canvas (WebGL) — deferred load
+// Three.js canvases — deferred, SSR disabled
 const StarsCanvas = dynamic(() => import("../Components/Canvas/Stars"), {
   ssr: false,
   loading: () => null,
 });
 
-// Lazy load below-fold sections
+// Below-fold sections — lazy loaded
 const About            = lazy(() => import("../Components/About"));
 const Experience       = lazy(() => import("../Components/Experience"));
 const Skills           = lazy(() => import("../Components/Skills"));
-const MyPortfolio      = lazy(() => import("../Components/MyPortfolio"));
 const FeaturedProjects = lazy(() => import("../Components/FeaturedProjects"));
 const WhyChooseUs      = lazy(() => import("../Components/WhyChooseUs"));
 
-// Scroll handler uses useSearchParams — must be inside Suspense
+// Scroll handler
 const ScrollHandler = () => {
   const searchParams = useSearchParams();
   useEffect(() => {
@@ -37,28 +35,47 @@ const ScrollHandler = () => {
   return null;
 };
 
+// Renders children only after sentinel div enters viewport
+const LazySection = ({ children }) => {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setVisible(true); obs.disconnect(); } },
+      { rootMargin: "400px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  return <div ref={ref}>{visible ? children : null}</div>;
+};
+
 const Home = () => {
   return (
     <main id="main-content" className="overflow-x-hidden">
       <div className="relative z-0 bg-[#0B0D19]">
 
-        {/* Scroll handler */}
         <Suspense fallback={null}>
           <ScrollHandler />
         </Suspense>
 
-        {/* Hero — loaded immediately (above fold) */}
+        {/* Above fold — loads immediately */}
         <Hero />
 
-        {/* Below-fold sections — lazy loaded as user scrolls */}
-        <Suspense fallback={null}>
-          <About />
-          <Experience />
-          <FeaturedProjects />
-          <Skills />
-          {/* <MyPortfolio /> */}
-          <WhyChooseUs />
-        </Suspense>
+        {/* Below fold — loads when user scrolls near */}
+        <LazySection>
+          <Suspense fallback={null}>
+            <About />
+            <Experience />
+            <FeaturedProjects />
+            <Skills />
+            <WhyChooseUs />
+          </Suspense>
+        </LazySection>
 
         <div className="relative z-0">
           <Contact />

@@ -16,6 +16,8 @@ const nextConfig = {
 
   experimental: {
     optimizePackageImports: ["framer-motion", "react-icons"],
+    // Inline CSS for critical above-fold content
+    optimizeCss: false,
   },
 
   // Three.js must not run during SSR
